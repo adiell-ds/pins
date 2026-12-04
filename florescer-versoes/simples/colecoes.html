@@ -169,6 +169,8 @@ footer li{list-style:none;margin:9px 0}footer .marca{align-items:flex-start}foot
   .rod{grid-template-columns:1fr 1fr}.rod>div:first-child{grid-column:1/-1}
   .fim{flex-direction:column;gap:8px}
 }
+
+@media (max-width:900px){header{position:sticky}.cab{position:relative}.hamb{cursor:pointer}nav.menu.aberto{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--creme);border-bottom:1px solid var(--ouro);padding:8px 22px 18px;z-index:50;box-shadow:0 14px 30px #0002}nav.menu.aberto a{padding:15px 0;border-bottom:1px solid var(--linha);font-size:12.5px}nav.menu.aberto a:last-child{border-bottom:0}.hamb.on path{d:path('M5 5l14 14M19 5L5 19')}}
 </style>
 </head>
 <body>
@@ -180,7 +182,7 @@ footer li{list-style:none;margin:9px 0}footer .marca{align-items:flex-start}foot
 
 <header><div class="wrap cab">
   <nav class="menu"><a href="marca.html">A Marca</a><a href="colecoes.html" style="border-color:var(--ouro)">Coleções</a><a href="consultoria.html">Consultoria</a><a href="experiencia.html">Experiência Privada</a></nav>
-  <svg class="hamb" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+  <svg class="hamb" role="button" aria-label="Menu" onclick="document.querySelector('nav.menu').classList.toggle('aberto');this.classList.toggle('on')" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
   <a class="marca" href="index.html"><svg class="lotus"><use href="#lotus"/></svg><b>FLORESCER</b><small>Moda · Identidade · Imagem</small></a>
   <div class="icones">
     <a class="marcar" href="experiencia.html#marcar">Marcar</a>

@@ -74,7 +74,7 @@ body{background:var(--creme)}
 .selo360{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);background:var(--ouro);color:var(--verde2);font:500 11px/1 var(--s);letter-spacing:.18em;padding:8px 12px;border-radius:999px;white-space:nowrap;animation:pulsa 2s infinite}
 @keyframes pulsa{50%{box-shadow:0 0 0 10px #c6a15b33}}
 .v360{position:fixed;inset:0;z-index:86;background:radial-gradient(70% 70% at 50% 55%,#2c4d3d,var(--verde2) 70%);color:var(--creme);display:none;flex-direction:column;align-items:center;justify-content:center;cursor:grab;user-select:none}
-.v360.on{display:flex}.v360:active{cursor:grabbing}
+.v360.on{display:flex}.v360{touch-action:none}.v360 input[type=range]{touch-action:auto}.v360:active{cursor:grabbing}
 .v360 .palco360{height:76vh;position:relative}.v360 .palco360 img{height:100%;width:auto;pointer-events:none;filter:drop-shadow(0 30px 40px #0006)}
 .v360 .chao{position:absolute;left:50%;bottom:-14px;width:70%;height:28px;transform:translateX(-50%);background:radial-gradient(closest-side,#0007,transparent)}
 .v360 .topo360{position:absolute;top:22px;left:24px;right:24px;display:flex;justify-content:space-between;align-items:center}
@@ -117,7 +117,7 @@ body{background:var(--creme)}
   <div class="topo360"><div><small>Vista 360° · arraste para rodar</small><b id="n360">Vestido</b></div><button class="x" id="x360" aria-label="Fechar">×</button></div>
   <div class="palco360"><img id="img360" alt=""><span class="chao"></span></div>
   <div class="graus" id="g360">0°</div>
-  <div class="baixo"><input type="range" id="r360" min="0" max="73" value="0"><span class="dica">Arraste o vestido ou use a barra</span></div>
+  <div class="baixo"><input type="range" id="r360" min="0" max="73" value="0"><span class="dica" id="d360">Arraste o vestido ou use a barra</span></div>
 </div>
 <div class="perto" id="perto"><span class="x">×</span><img id="pertoImg" alt=""></div>
 
@@ -181,7 +181,7 @@ $('seg').onclick=prox;$('ant').onclick=ant;
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')prox();if(e.key==='ArrowLeft')ant()});
 addEventListener('wheel',e=>{if(bloqueio||$('v360').classList.contains('on'))return;const d=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;if(Math.abs(d)<12)return;bloqueio=true;d>0?prox():ant();setTimeout(()=>bloqueio=false,900)},{passive:true});
 let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
-addEventListener('touchend',e=>{if(x0===null||$('v360').classList.contains('on'))return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)dx<0?prox():ant();x0=null});
+addEventListener('touchend',e=>{if(x0===null||$('v360').classList.contains('on')){x0=null;return}const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)dx<0?prox():ant();x0=null});
 // rato inclina o vestido ativo (efeito 3D)
 addEventListener('mousemove',e=>{const m=des.children[at];if(!m)return;const dx=e.clientX/innerWidth-.5;m.querySelector('img').style.transform=`rotateY(${dx*16}deg)`;m.querySelector('img').style.transition='transform .6s'});
 $('iTam').onclick=e=>{if(e.target.tagName==='BUTTON'){[...$('iTam').children].forEach(b=>b.classList.remove('on'));e.target.classList.add('on')}};
@@ -191,9 +191,12 @@ $('bPerto').onclick=abrePerto;$('perto').onclick=()=>$('perto').classList.remove
 
 // ---- 360° ----
 const N360=74, fr=[]; let f360=0, auto=null, arr=null;
-function pre360(){if(fr.length)return;for(let i=0;i<N360;i++){const im=new Image();im.src=`vestidos/360/${String(i).padStart(2,'0')}.webp`;fr.push(im)}}
+let ok360=0;const espera360=[];function pre360(){if(fr.length)return;for(let i=0;i<N360;i++){const im=new Image();im.decoding='async';im.onload=im.onerror=()=>{ok360++;$('g360').textContent=ok360<N360?Math.round(ok360/N360*100)+'%':'0°';if(ok360===N360)espera360.splice(0).forEach(fn=>fn())};im.src=`vestidos/360/${String(i).padStart(2,'0')}.webp`;fr.push(im)}}
 function mostra360(i){f360=((Math.round(i)%N360)+N360)%N360;$('img360').src=fr[f360].src;$('r360').value=f360;$('g360').textContent=Math.round(f360/N360*360)+'°'}
-function abre360(){pre360();$('n360').textContent=L[at].nome;$('v360').classList.add('on');mostra360(0);let k=0;clearInterval(auto);auto=setInterval(()=>{mostra360(++k);if(k>=N360){clearInterval(auto)}},55)}
+function gira360(){let k=f360;clearInterval(auto);auto=setInterval(()=>mostra360(++k),60)}
+function abre360(){pre360();$('n360').textContent=L[at].nome;$('v360').classList.add('on');$('img360').src=fr[0].src;
+ if(ok360<N360){$('d360').textContent='A carregar a vista 360°…';espera360.push(()=>{$('d360').textContent='Arraste o vestido ou use a barra';mostra360(0);gira360()})}else{mostra360(0);gira360()}}
+setTimeout(pre360,1500);
 $('b360').onclick=abre360;
 $('x360').onclick=e=>{e.stopPropagation();$('v360').classList.remove('on');clearInterval(auto)};
 $('r360').oninput=e=>{clearInterval(auto);mostra360(+e.target.value)};
