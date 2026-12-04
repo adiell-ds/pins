@@ -1,149 +1,536 @@
 <!doctype html>
 <html lang="pt-PT">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<title>Florescer · Moda, Identidade e Imagem</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Florescer · Moda · Identidade · Imagem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="deisy.css">
 <style>
-/* HERÓI do modelo */
-.heroi{background:linear-gradient(100deg,#efe4d4 0%,#ead9c2 55%,#e2cdb0 100%);position:relative;overflow:hidden}
-.heroi::before{content:"";position:absolute;right:-80px;top:-60px;width:520px;height:520px;border-radius:50%;background:radial-gradient(closest-side,#fff6e8,transparent);opacity:.8}
-.heroi .wrap{display:grid;grid-template-columns:1.05fr .95fr;align-items:end;min-height:min(78vh,640px);position:relative}
-.heroi .txt{align-self:center;padding:60px 0}
-.heroi h1{font-size:clamp(42px,5vw,70px);color:var(--oliva2);font-weight:500;line-height:1.05}
-.heroi h1 em{font-weight:400}
-.heroi p{max-width:460px;margin:22px 0 30px;font-size:16.5px;color:#3f3d34}
-.heroi .botoes{display:flex;gap:12px;flex-wrap:wrap}
-.heroi .foto{position:relative;align-self:end;display:flex;justify-content:center}
-.heroi .foto img{max-height:min(74vh,600px);width:auto;filter:drop-shadow(0 20px 30px #6b52301f)}
-.heroi .folha{position:absolute;right:2%;top:8%;width:140px;opacity:.5}
+@font-face{font-family:'Florescer Num';src:url(fonts/florescer-num.woff2) format('woff2');font-weight:300 700;font-style:normal;unicode-range:U+30-39}@font-face{font-family:'Florescer Num';src:url(fonts/florescer-num-italic.woff2) format('woff2');font-weight:300 700;font-style:italic;unicode-range:U+30-39}
+:root{--creme:#f7efe4;--creme2:#efe3d2;--verde:#2f3a22;--verde2:#3d4a2c;--ouro:#b78d45;--ouro2:#d9b66f;--tinta:#2a2a1f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;font-weight:300;color:var(--tinta);background:var(--creme);line-height:1.7;font-size:17px}
+h1,h2,h3,.serif{font-family:'Florescer Num','Cormorant Garamond',serif;font-weight:500;line-height:1.1}
+em{font-style:italic}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+/* topo */
+header{position:sticky;top:0;z-index:20;background:rgba(247,239,228,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(183,141,69,.25)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:12px 28px;max-width:1180px;margin:0 auto}
+.logo{display:flex;flex-direction:column;align-items:center;line-height:1}
+.logo svg{width:46px;height:30px}
+.logo b{font-family:'Florescer Num','Cormorant Garamond',serif;font-weight:500;font-size:30px;letter-spacing:.06em;color:var(--verde)}
+.logo small{font-size:8.5px;letter-spacing:.3em;color:var(--verde);margin-top:3px}
+nav{display:flex;gap:30px;font-size:15px}
+nav a{padding:6px 0;border-bottom:1px solid transparent;transition:.2s;color:var(--verde);font-weight:400}
+nav a:hover,nav a.on{border-color:var(--ouro);color:var(--ouro)}
+.icons{display:flex;gap:18px;color:var(--verde)}
+.icons svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.5}
+.cart{position:relative}.cart i{position:absolute;top:-8px;right:-9px;background:var(--verde);color:#fff;font-size:10px;font-style:normal;border-radius:50%;width:16px;height:16px;text-align:center;line-height:16px}
+.burger{display:none;background:none;border:0;font-size:26px;color:var(--verde)}
+/* botões */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 32px;font:400 15px 'Jost';letter-spacing:.04em;border:1px solid var(--verde);cursor:pointer;transition:.25s;border-radius:2px}
+.btn.cheio{background:var(--verde);color:var(--creme)}
+.btn.cheio:hover{background:var(--ouro);border-color:var(--ouro)}
+.btn.vazio{background:transparent;color:var(--verde)}
+.btn.vazio:hover{background:var(--verde);color:var(--creme)}
+.btn.ouro{background:linear-gradient(135deg,#c9a45c,#a77c34);border-color:#a77c34;color:#fff}
+.btn.claro{border-color:var(--ouro2);color:var(--ouro2)}.btn.claro:hover{background:var(--ouro2);color:var(--verde)}
+.kicker{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--ouro);font-weight:400;margin-bottom:18px;display:block}
+.fio{width:90px;height:1px;background:var(--ouro);margin:26px auto}
+section{padding:96px 0}
+.centro{text-align:center}
+h2{font-size:clamp(34px,4.6vw,56px);color:var(--verde)}
+h2 em{color:var(--ouro)}
+.lead{max-width:680px;margin:22px auto 0;font-size:18px}
+.page{display:none}.page.on{display:block;animation:in .5s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+/* hero */
+.hero{position:relative;min-height:640px;display:flex;align-items:center;background:linear-gradient(100deg,#f1e2cf 0%,#ecd6b9 55%,#e0c49d 100%);overflow:hidden;padding:0}
+.hero>.wrap{width:100%}
+.hero .foto{position:absolute;right:0;top:0;bottom:0;width:52%;background:url(img/deisy.jpg) 50% 18%/cover no-repeat}
+.hero .foto:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#ecd6b9 0%,rgba(236,214,185,0) 42%)}
+.hero .txt{position:relative;max-width:560px;padding:90px 0}
+.hero h1{font-size:clamp(42px,5.6vw,70px);color:var(--verde)}
+.hero h1 em{color:var(--ouro)}
+.hero p{margin:26px 0 36px;font-size:18px;max-width:500px}
+.hero .bt{display:flex;gap:16px;flex-wrap:wrap}
+/* benefícios */
+.ben{background:var(--creme);padding:34px 0;border-bottom:1px solid rgba(183,141,69,.2)}
+.ben .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;text-align:center}
+.ben div{display:flex;align-items:center;justify-content:center;gap:12px;font-size:14px;color:var(--verde);text-align:left;line-height:1.3}
+.ben svg{width:34px;height:34px;stroke:var(--ouro);fill:none;stroke-width:1.2;flex:none}
+/* cartões */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px}
+.card{text-align:left;position:relative;min-height:230px;overflow:hidden;border-radius:4px;background:var(--creme2) center/cover;display:flex;align-items:flex-end;color:#fff}
+.card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(40,35,20,.62),rgba(40,35,20,0) 62%)}
+.card div{position:relative;z-index:2;padding:26px}
+.card h3{font-size:30px;font-weight:500}
+.card span{display:block;font-size:14px;opacity:.95}
+.card a{font-size:14px;margin-top:6px;display:inline-block;border-bottom:1px solid var(--ouro2)}
+.card:hover{transform:translateY(-3px);transition:.3s}
+/* verde */
+.verde{background:radial-gradient(circle at 20% 30%,var(--verde2),var(--verde) 70%);color:var(--creme);position:relative;overflow:hidden}
+.verde h2{color:var(--creme)}.verde h2 em{color:var(--ouro2)}
+.verde .lead{color:#efe3cf}
+.lotus-bg{position:absolute;left:-60px;bottom:-60px;width:380px;opacity:.5;stroke:var(--ouro);fill:none;stroke-width:1.2}
+/* dividido */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.split img{width:100%;border-radius:4px;display:block;box-shadow:0 30px 60px -30px rgba(40,35,20,.45)}
+.split h2{margin-bottom:22px}
+.split p{margin-bottom:16px}
+.lista{list-style:none;margin:24px 0 32px;display:grid;grid-template-columns:1fr 1fr;gap:10px 28px}
+.lista li{padding-left:26px;position:relative;font-size:16px;color:var(--verde)}
+.lista li:before{content:"✦";position:absolute;left:0;color:var(--ouro);font-size:12px;top:3px}
+.cats{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:40px 0 36px}
+.cats span{border:1px solid rgba(183,141,69,.55);color:var(--verde);padding:9px 22px;border-radius:40px;font-size:15px;background:rgba(255,255,255,.4)}
+.assina{background:var(--creme2);text-align:center}
+.assina h2{font-size:clamp(34px,4.4vw,54px)}
+.assina p{max-width:640px;margin:20px auto 0;font-size:18px}
+.assina .fr{font-family:'Florescer Num','Cormorant Garamond',serif;font-style:italic;font-size:26px;color:var(--ouro);margin:26px 0 8px}
+/* fundadora */
+.fund{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:center}
+.fund .ft{aspect-ratio:4/5;border-radius:200px 200px 6px 6px;background:url(img/deisy.jpg) 50% 12%/cover;box-shadow:0 30px 60px -30px rgba(40,35,20,.5);border:1px solid rgba(183,141,69,.5)}
+/* convite */
+.convite{background:linear-gradient(rgba(35,42,24,.82),rgba(35,42,24,.88)),url(img/loja.jpg) center/cover;color:var(--creme);text-align:center;padding:130px 0}
+.convite h2{color:var(--creme)}.convite p{max-width:560px;margin:22px auto 34px;font-size:18px}
+.convite .assin{margin-top:34px;font-size:12px;letter-spacing:.35em;color:var(--ouro2)}
+/* páginas internas */
+.cab{background:linear-gradient(100deg,#f1e2cf,#e6cba5);padding:90px 0 80px;text-align:center}
+.cab h1{font-size:clamp(40px,5.4vw,66px);color:var(--verde)}
+.cab p{max-width:620px;margin:18px auto 0;font-size:18px}
+.valores{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:50px}
+.val{background:#fff8ee;border:1px solid rgba(183,141,69,.35);padding:34px 28px;border-radius:4px}
+.val b{display:block;font-family:'Florescer Num','Cormorant Garamond',serif;font-size:26px;color:var(--verde);font-weight:500;margin:6px 0 8px;letter-spacing:.04em}
+.val i{font-style:normal;color:var(--ouro);font-family:'Florescer Num','Cormorant Garamond',serif;font-size:22px}
+.val p{font-size:16px}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:20px}
+.duas>div{padding:44px;border:1px solid rgba(217,182,111,.5);border-radius:4px}
+.duas h3{font-size:34px;color:var(--ouro2);margin-bottom:12px}
+.passos{counter-reset:p;list-style:none;margin-top:50px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.passos li{counter-increment:p;background:#fff8ee;border:1px solid rgba(183,141,69,.35);padding:30px;border-radius:4px;color:var(--verde)}
+.passos li:before{content:"0" counter(p);display:block;font-family:'Florescer Num','Cormorant Garamond',serif;font-size:38px;color:var(--ouro);margin-bottom:4px}
+.prod{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:40px}
+.prod div{aspect-ratio:3/4;border:1px dashed rgba(183,141,69,.6);border-radius:4px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:#8a7b5c;font-size:14px;background:rgba(255,255,255,.35)}
+form{max-width:560px;margin:40px auto 0;display:grid;gap:14px;text-align:left}
+input,textarea,select{font:300 16px 'Jost';padding:14px 16px;border:1px solid rgba(183,141,69,.5);background:#fffaf2;border-radius:2px;width:100%;color:var(--tinta)}
+.contacto{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:50px;text-align:center}
+.contacto div{padding:34px 20px;border:1px solid rgba(183,141,69,.4);border-radius:4px;background:#fff8ee}
+.contacto b{display:block;font-family:'Florescer Num','Cormorant Garamond',serif;font-size:26px;color:var(--verde);font-weight:500}
+.nota{font-size:13px;color:#8a7b5c;margin-top:10px}
+/* rodapé */
+footer{background:var(--verde);color:#e8dcc6;padding:70px 0 34px}
+footer .g{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+footer h4{font:400 12px 'Jost';letter-spacing:.3em;text-transform:uppercase;color:var(--ouro2);margin-bottom:16px}
+footer a{display:block;font-size:15px;margin-bottom:8px;opacity:.9}footer a:hover{color:var(--ouro2)}
+footer .logo b,footer .logo small{color:var(--creme)}
+footer .fim{border-top:1px solid rgba(217,182,111,.25);margin-top:44px;padding-top:22px;font-size:13px;opacity:.8;text-align:center}
+.faixa{background:var(--ouro);color:#fff;text-align:center;font-size:12.5px;letter-spacing:.14em;padding:7px;text-transform:uppercase}
+@media(max-width:900px){
+ nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--creme);flex-direction:column;gap:0;padding:12px 28px 20px;border-bottom:1px solid var(--ouro)}
+ nav.aberto{display:flex}nav a{padding:12px 0}
+ .burger{display:block}
+ .hero{min-height:0;flex-direction:column;align-items:stretch}
+ .hero .foto{position:relative;width:100%;height:420px;order:2}
+ .hero .foto:after{background:linear-gradient(180deg,#ecd6b9,rgba(236,214,185,0) 30%)}
+ .hero .txt{padding:60px 0 30px}
+ .ben .wrap{grid-template-columns:1fr 1fr;gap:20px}
+ .cards,.valores,.passos,.contacto,.duas,.split,.fund{grid-template-columns:1fr;gap:34px}
+ .prod{grid-template-columns:1fr 1fr}
+ footer .g{grid-template-columns:1fr 1fr}
+ section{padding:70px 0}
+ .lista{grid-template-columns:1fr}
+}
 
-/* 3 cartões do modelo */
-.cartoes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.cartao{position:relative;aspect-ratio:4/3.2;overflow:hidden;border-radius:6px;color:#fff}
-.cartao img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
-.cartao:hover img{transform:scale(1.06)}
-.cartao::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#1f1a12c4 0%,#1f1a1240 45%,transparent 70%)}
-.cartao .t{position:absolute;left:26px;bottom:22px;z-index:2}
-.cartao h3{font-size:30px;font-weight:500}
-.cartao p{font-size:13.5px;opacity:.9;margin:2px 0 8px}
-.cartao span{font-size:13px;border-bottom:1px solid #fff9;padding-bottom:2px}
-
-/* pilares */
-.pilares{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.pilar{display:grid;grid-template-columns:200px 1fr;background:#fff;border:1px solid var(--linha);border-radius:8px;overflow:hidden}
-.pilar img{width:100%;height:100%;object-fit:cover;min-height:240px}
-.pilar div{padding:30px 30px}
-.pilar h3{font-size:30px;color:var(--oliva);letter-spacing:.04em;margin:10px 0 10px}
-.pilar p{color:var(--suave);font-size:15px;margin-bottom:16px}
-.pilar a{font-size:13.5px;color:var(--oliva);border-bottom:1px solid var(--ouro);padding-bottom:2px}
-
-/* banner premium on demand (como o cartaz dela) */
-.premium{background:radial-gradient(80% 120% at 70% 30%,#3a4a2c 0%,#232d18 70%);color:#f4ecdd;position:relative;overflow:hidden}
-.premium .wrap{display:grid;grid-template-columns:.9fr 1.1fr;align-items:end;gap:30px}
-.premium .foto img{max-height:620px;width:auto;margin-top:40px;-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,#000 78%,transparent 100%)}
-.heroi .foto img{-webkit-mask-image:linear-gradient(180deg,#000 85%,transparent 100%);mask-image:linear-gradient(180deg,#000 85%,transparent 100%)}
-.premium .txt{padding:70px 0}
-.premium .apresenta{display:inline-block;background:linear-gradient(90deg,#9b7740,#c9a86a);color:#fff;font:500 11px/1 var(--s);letter-spacing:.3em;padding:8px 18px;margin:16px 0 16px}
-.premium h2{font:500 clamp(42px,5vw,72px)/.98 var(--d);color:var(--ouro2);letter-spacing:.02em}
-.premium h2 em{display:block;font-weight:400}
-.premium .sub{font:500 13px/1.6 var(--s);letter-spacing:.24em;text-transform:uppercase;margin:22px 0 14px}
-.premium .desc{max-width:460px;opacity:.85}
-.premium .grade{display:grid;grid-template-columns:1fr 1fr;gap:16px 26px;margin:30px 0 32px;max-width:520px}
-.premium .item{display:flex;align-items:center;gap:14px;font-size:14.5px}
-.premium .item i{width:48px;height:48px;border-radius:50%;border:1px solid var(--ouro);display:grid;place-items:center;flex:none}
-.premium .item svg{width:22px;height:22px;stroke:var(--ouro2);fill:none;stroke-width:1.3}
-.premium .curva{background:linear-gradient(180deg,#f3ead9,#efe4d2);color:var(--oliva2);text-align:center;padding:28px 20px 30px;position:relative}
-.premium .curva::before{content:"";position:absolute;left:0;right:0;top:-1px;height:3px;background:linear-gradient(90deg,transparent,#c9a86a,transparent)}
-.premium .curva b{display:block;font:500 clamp(18px,2.2vw,26px)/1.2 var(--d);letter-spacing:.3em}
-.premium .curva span{font:400 11.5px/1 var(--s);letter-spacing:.3em;text-transform:uppercase;color:#5d5a4b;display:inline-block;margin-top:12px}
-.premium .curva span i{margin:0 16px;opacity:.5;font-style:normal}
-
-/* assinatura */
-.assinatura{text-align:center}
-.assinatura h2{font-size:clamp(38px,4.6vw,60px);color:var(--oliva)}
-.assinatura h2 em{color:var(--ouro)}
-.assinatura p{max-width:760px;margin:18px auto 0;color:var(--suave);font-size:17px}
-
-@media (max-width:980px){
-  .heroi .wrap{grid-template-columns:1fr;min-height:0}.heroi .txt{padding:46px 0 10px}.heroi .foto img{max-height:56vh}
-  .cartoes{grid-template-columns:1fr}.pilares{grid-template-columns:1fr}.pilar{grid-template-columns:120px 1fr}.pilar div{padding:20px}
-  .premium .wrap{grid-template-columns:1fr}.premium .foto{order:2}.premium .foto img{max-height:420px;margin:0 auto}.premium .txt{padding:56px 0 10px}.premium .grade{grid-template-columns:1fr}
-  .premium .curva span{line-height:2}
+/* loja */
+.cats button{border:1px solid rgba(183,141,69,.55);color:var(--verde);padding:9px 22px;border-radius:40px;font:300 15px 'Jost';background:rgba(255,255,255,.4);cursor:pointer;transition:.25s}
+.cats button.on,.cats button:hover{background:var(--verde);color:var(--creme);border-color:var(--verde)}
+.cats a{border:1px solid rgba(183,141,69,.55);color:var(--verde);padding:9px 22px;border-radius:40px;font-size:15px;background:rgba(255,255,255,.4);transition:.25s}
+.cats a:hover{background:var(--verde);color:var(--creme)}
+.loja{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 20px;margin-top:10px;text-align:left}
+.peca.esc{display:none}
+.peca .f{position:relative;aspect-ratio:3/4.1;overflow:hidden;border-radius:4px;background:var(--creme2)}
+.peca img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform .9s}
+.peca:hover img{transform:scale(1.05)}
+.peca .tag{position:absolute;top:12px;left:12px;background:#fffaf2;color:var(--verde);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border-radius:2px}
+.peca .add{position:absolute;left:12px;right:12px;bottom:12px;background:var(--verde);color:var(--creme);text-align:center;font-size:13.5px;padding:12px;opacity:0;transform:translateY(8px);transition:.3s;border-radius:2px}
+.peca:hover .add{opacity:1;transform:none}
+.peca h3{font-size:21px;color:var(--verde);margin:14px 0 2px}
+.peca .pr{font-size:15px;color:#7d7158}
+/* premium on demand */
+.premium{background:radial-gradient(circle at 70% 20%,#3d4a2c,#1f2816 75%);color:var(--creme);text-align:center}
+.premium h2{color:var(--creme)}.premium h2 em{color:var(--ouro2)}
+.premium .lead{color:#efe3cf}
+.premium .cartaz{max-width:1060px;margin:46px auto 0;border-radius:6px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);border:1px solid rgba(217,182,111,.4)}
+.premium .cartaz img{width:100%;display:block}
+.premium .frase{font-family:'Florescer Num','Cormorant Garamond',serif;font-style:italic;font-size:clamp(26px,3.2vw,40px);color:var(--ouro2);margin:46px auto 30px;max-width:820px;line-height:1.2}
+.inclui{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px;text-align:left}
+.inclui div{border:1px solid rgba(217,182,111,.45);border-radius:4px;padding:24px 24px;background:rgba(255,255,255,.04)}
+.inclui b{display:block;font-family:'Florescer Num','Cormorant Garamond',serif;font-size:23px;font-weight:500;color:var(--ouro2);margin-bottom:4px}
+.inclui span{font-size:15px;opacity:.85}
+/* serviços exclusivos */
+.excl{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:46px;text-align:left}
+.excl .im{aspect-ratio:4/3.3;border-radius:6px;overflow:hidden}
+.excl img{width:100%;height:100%;object-fit:cover;transition:transform .9s}.excl div:hover img{transform:scale(1.05)}
+.excl h3{font-size:24px;color:var(--verde);margin:16px 0 6px}
+.excl p{font-size:15.5px}
+.ok{display:none;text-align:center;color:var(--verde);font-family:'Florescer Num','Cormorant Garamond',serif;font-size:24px;margin-top:6px}
+@media(max-width:900px){.loja{grid-template-columns:1fr 1fr;gap:26px 12px}.peca .add{opacity:1;transform:none;font-size:12.5px;padding:9px}.inclui,.excl{grid-template-columns:1fr}.premium .cartaz{margin-top:30px}}
+.cab.img{background-size:cover;background-repeat:no-repeat;padding:120px 0 110px}
+.cab.img h1{color:var(--creme)}.cab.img h1 em{color:var(--ouro2)!important}.cab.img p{color:#efe3cf}.cab.img .kicker{color:var(--ouro2)}
+@media(max-width:900px){
+ .faixa{font-size:10px;letter-spacing:.1em;padding:6px 10px}
+ .top{justify-content:center;position:relative;padding:12px 20px}
+ .top .icons{position:absolute;right:18px;top:50%;transform:translateY(-50%)}
+ .top .icons>svg{display:none}
+ .burger{position:absolute;left:18px;top:50%;transform:translateY(-50%)}
+ .cab.img{padding:90px 0 80px}
 }
 </style>
 </head>
-<body data-pag="inicio">
-
-<section class="heroi"><div class="wrap">
-  <div class="txt rv">
-    <h1>Mais do que Moda,<br><em>Identidade e Presença</em></h1>
-    <p>Curadoria exclusiva, consultoria de imagem e experiências personalizadas para mulheres que valorizam elegância, autenticidade e confiança.</p>
-    <div class="botoes"><a class="btn cheio" href="loja.html">Explorar a Coleção <span class="seta">→</span></a><a class="btn contorno" href="consultoria.html">Conhecer a Consultoria</a></div>
+<body>
+<div class="faixa">Pré-visualização · Florescer · Adiell Digital Services</div>
+<header>
+ <div class="top">
+  <button class="burger" onclick="document.getElementById('menu').classList.toggle('aberto')" aria-label="Menu">☰</button>
+  <a href="#inicio" class="logo" aria-label="Florescer">
+   <svg viewBox="0 0 60 38" fill="none" stroke="#b78d45" stroke-width="1.3"><use href="#lotus"/></svg>
+   <b>FLORESCER</b><small>MODA · IDENTIDADE · IMAGEM</small>
+  </a>
+  <nav id="menu">
+   <a href="#inicio" data-p="inicio">Início</a>
+   <a href="#marca" data-p="marca">A Marca</a>
+   <a href="#colecoes" data-p="colecoes">Coleções</a>
+   <a href="#consultoria" data-p="consultoria">Consultoria</a>
+   <a href="#privada" data-p="privada">Experiência Privada</a>
+   <a href="#contactos" data-p="contactos">Contactos</a>
+  </nav>
+  <div class="icons">
+   <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+   <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg>
+   <span class="cart"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8a3 3 0 016 0"/></svg><i>0</i></span>
   </div>
-  <div class="foto"><img src="img/deisy-recorte.png" alt="Deisy, fundadora da Florescer"></div>
-</div></section>
+ </div>
+</header>
 
-<div class="vantagens"><div class="wrap">
-  <div class="vant"><svg viewBox="0 0 24 24"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l3 18 3-18"/></svg>Curadoria<br>Especializada</div>
-  <div class="vant"><svg viewBox="0 0 24 24"><path d="M12 6a2 2 0 1 1 2 2c-1 0-2 1-2 2v1L3 17h18l-9-6"/></svg>Peças<br>Exclusivas</div>
-  <div class="vant"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Consultoria<br>de Imagem</div>
-  <div class="vant"><svg viewBox="0 0 24 24"><path d="M12 5c2 2 2 6 0 9-2-3-2-7 0-9z"/><path d="M12 14c-2-3-5-5-8-5 0 3 3 5 8 5zM12 14c2-3 5-5 8-5 0 3-3 5-8 5z"/><path d="M12 15c-3-1-6-1-9 0 3 2 6 2 9 0zM12 15c3-1 6-1 9 0-3 2-6 2-9 0z"/></svg>Atendimento<br>Personalizado</div>
-  <div class="vant"><svg viewBox="0 0 24 24"><path d="M2 7h12v9H2zM14 10h4l3 3v3h-7z"/><circle cx="6" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>Envio Seguro<br>e Rápido</div>
-</div></div>
+<svg width="0" height="0" style="position:absolute"><defs>
+ <g id="lotus"><path d="M30 3c4 5 6 10 0 18-6-8-4-13 0-18z"/><path d="M30 21C22 20 16 12 14 8c9 1 15 6 16 13z"/><path d="M30 21c8-1 14-9 16-13-9 1-15 6-16 13z"/><path d="M30 24C20 25 10 20 4 14c8-1 20 0 26 10z"/><path d="M30 24c10 1 20-4 26-10-8-1-20 0-26 10z"/><path d="M30 24v10"/></g>
+</defs></svg>
 
-<section class="bloco" style="padding-top:22px;padding-bottom:22px"><div class="wrap cartoes">
-  <a class="cartao rv" href="loja.html#novidades"><img src="img/p14.jpg" alt=""><div class="t"><h3>Novidades</h3><p>As nossas últimas escolhas.</p><span>Ver Agora →</span></div></a>
-  <a class="cartao rv" href="loja.html#acessorios"><img src="img/p25.jpg" alt=""><div class="t"><h3>Acessórios</h3><p>Detalhes que elevam o seu look.</p><span>Ver Agora →</span></div></a>
-  <a class="cartao rv" href="loja.html#essencial"><img src="img/p18.jpg" alt=""><div class="t"><h3>Coleção Essencial</h3><p>Elegância para o dia a dia.</p><span>Ver Agora →</span></div></a>
-</div></section>
+<main>
+<!-- ============ INÍCIO ============ -->
+<div class="page" id="p-inicio">
+ <div class="hero">
+  <div class="foto"></div>
+  <div class="wrap"><div class="txt">
+   <span class="kicker">Bem-vinda ao universo Florescer</span>
+   <h1>Vista a sua essência. <em>Revele a sua identidade.</em></h1>
+   <p>A Florescer é um universo de moda, identidade e imagem criado para mulheres que reconhecem o valor da elegância e da autenticidade. Através de uma curadoria especializada, consultoria de imagem e experiências personalizadas, ajudamos cada mulher a expressar a sua essência com confiança, sofisticação e presença.</p>
+   <div class="bt"><a class="btn cheio" href="#colecoes">Descobrir as coleções →</a><a class="btn vazio" href="#consultoria">Conhecer a consultoria</a></div>
+  </div></div>
+ </div>
 
-<section class="essencia-faixa">
-  <span class="lot-grande" data-lotus></span><span class="lot-grande dir" data-lotus></span>
-  <div class="wrap rv"><h2>A Nossa Essência</h2>
-  <p>Acreditamos que a forma como se veste é uma extensão da sua história, da sua confiança e do seu propósito. Por isso, na Florescer, unimos moda, imagem e acompanhamento personalizado para que cada mulher floresça na sua melhor versão.</p>
-  <div class="traco"></div></div>
-</section>
+ <div class="ben"><div class="wrap">
+  <div><svg viewBox="0 0 40 40"><path d="M8 14l6-8h12l6 8-12 20z"/><path d="M8 14h24M14 6l6 28M26 6l-6 28"/></svg>Curadoria<br>Especializada</div>
+  <div><svg viewBox="0 0 40 40"><path d="M20 10a3 3 0 113 3l-3 3v3L5 31h30L20 19"/></svg>Peças<br>Exclusivas</div>
+  <div><svg viewBox="0 0 40 40"><circle cx="20" cy="13" r="6"/><path d="M8 34c1-9 23-9 24 0z"/></svg>Consultoria<br>de Imagem</div>
+  <div><svg viewBox="0 0 60 38" stroke-width="1.6"><use href="#lotus"/></svg>Atendimento<br>Personalizado</div>
+  <div><svg viewBox="0 0 40 40"><path d="M4 12h20v16H4zM24 17h7l5 6v5H24z"/><circle cx="12" cy="30" r="3"/><circle cx="30" cy="30" r="3"/></svg>Envio Seguro<br>e Rápido</div>
+ </div></div>
 
-<section class="bloco"><div class="wrap">
-  <div class="titulo-c rv"><div class="eyebrow">Definição da marca</div><h2>Dois pilares, <em>uma só identidade</em></h2><p>Uma marca que une moda e conhecimento especializado para ajudar mulheres a expressarem a sua identidade através da imagem.</p></div>
-  <div class="pilares">
-    <div class="pilar rv"><img src="img/p09.jpg" alt=""><div><div class="eyebrow">Pilar 01</div><h3>FLORESCER MODA</h3><p>Curadoria de moda feminina, peças selecionadas, coleções e atendimento personalizado.</p><a href="loja.html">Descobrir a coleção →</a></div></div>
-    <div class="pilar rv"><img src="img/consultoria.jpg" alt=""><div><div class="eyebrow">Pilar 02</div><h3>FLORESCER IMAGE</h3><p>Consultoria de imagem, identidade visual pessoal, coloração, estilo e construção de imagem.</p><a href="consultoria.html">Conhecer a consultoria →</a></div></div>
-  </div>
-</div></section>
-
-<section class="premium">
+ <section class="centro">
   <div class="wrap">
-    <div class="foto"><img src="img/deisy-recorte.png" alt="Deisy"></div>
-    <div class="txt rv">
-      <div class="eyebrow" style="color:var(--ouro2)">Florescer · Moda · Identidade · Imagem</div>
-      <div class="apresenta">APRESENTA</div>
-      <h2>FLORESCER PREMIUM <em>ON DEMAND®</em></h2>
-      <div class="sub">Consultoria e curadoria<br>exclusiva ao seu encontro</div>
-      <p class="desc">O atendimento premium da Florescer que vai até si, com consultoria de imagem, curadoria de peças e orientação personalizada, no conforto do seu espaço.</p>
-      <div class="grade">
-        <div class="item"><i><svg viewBox="0 0 24 24"><path d="M12 6a2 2 0 1 1 2 2c-1 0-2 1-2 2v1L3 17h18l-9-6"/></svg></i>Curadoria de Moda Personalizada</div>
-        <div class="item"><i><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-2 0-3 3 0 4-1 3-3 3-5a9 9 0 0 0-9-7z"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="7" r="1"/><circle cx="16" cy="10" r="1"/></svg></i>Consultoria de Imagem Completa</div>
-        <div class="item"><i><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg></i>Atendimento no seu Espaço</div>
-        <div class="item"><i><svg viewBox="0 0 24 24"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18"/></svg></i>Experiência Exclusiva e Reservada</div>
-      </div>
-      <a class="btn ouro" href="experiencia.html#marcar">Agende a sua Experiência Premium</a>
-    </div>
+   <span class="kicker">A essência Florescer</span>
+   <h2>Mais do que vestir, <em>é revelar quem somos.</em></h2>
+   <div class="fio"></div>
+   <p class="lead">A Florescer nasce da convicção de que cada mulher tem uma identidade única e merece expressá-la através da sua imagem.</p>
+   <p class="lead" style="margin-top:14px">Selecionamos cuidadosamente cada peça e desenvolvemos experiências personalizadas que unem moda, conhecimento e valorização feminina.</p>
+   <p class="lead serif" style="margin-top:14px;font-size:26px;font-style:italic;color:var(--ouro)">Não acreditamos numa elegância imposta por tendências, mas numa elegância construída através da identidade.</p>
+   <div style="margin-top:34px"><a class="btn vazio" href="#marca">Conheça a nossa marca</a></div>
   </div>
-  <div class="curva"><b>FLORESCER PREMIUM ON DEMAND®</b><span>Exclusividade<i>|</i>Praticidade<i>|</i>Personalização<i>|</i>Resultados reais</span></div>
-</section>
+ </section>
 
-<section class="bloco assinatura"><div class="wrap rv">
-  <div class="eyebrow">Florescer</div>
-  <h2>A sua imagem é a sua <em>assinatura</em>.</h2>
-  <p>Mais do que moda, uma expressão de identidade. Mais do que peças, uma curadoria pensada para mulheres que valorizam a sua presença. Elegância não é excesso. É identidade.</p>
-  <p style="margin-top:28px"><a class="btn cheio" href="marca.html">Conhecer a nossa marca <span class="seta">→</span></a></p>
-</div></section>
+ <section style="background:var(--creme2)" class="centro">
+  <div class="wrap">
+   <span class="kicker">Curadoria Florescer</span>
+   <h2>Escolhas que <em>revelam identidade.</em></h2>
+   <p class="lead">Uma seleção de peças pensada para mulheres que valorizam qualidade, elegância e versatilidade.</p>
+   <div class="cards">
+    <div class="card" style="background-image:url(img/novidades.jpg)"><div><h3>Novidades</h3><span>As nossas últimas escolhas.</span><a href="#colecoes">Ver agora →</a></div></div>
+    <div class="card" style="background-image:url(img/acessorios.jpg)"><div><h3>Acessórios</h3><span>Detalhes que elevam o seu look.</span><a href="#colecoes">Ver agora →</a></div></div>
+    <div class="card" style="background-image:url(img/essencial.jpg)"><div><h3>Coleção Essencial</h3><span>Elegância para o dia a dia.</span><a href="#colecoes">Ver agora →</a></div></div>
+   </div>
+   <div class="cats"><a href="#colecoes">Novidades</a><a href="#colecoes">Vestidos</a><a href="#colecoes">Festa</a><a href="#colecoes">Conjuntos</a><a href="#colecoes">Blusas e camisas</a><a href="#colecoes">Calças e saias</a><a href="#colecoes">Acessórios</a><a href="#colecoes">Semi joias</a></div>
+   <a class="btn cheio" href="#colecoes">Descobrir a coleção →</a>
+  </div>
+ </section>
 
-<footer data-auto></footer>
-<script src="deisy.js"></script>
+ <section>
+  <div class="wrap split">
+   <div>
+    <span class="kicker">Florescer Image</span>
+    <h2>A sua imagem <em>merece intenção.</em></h2>
+    <p>A sua imagem comunica antes mesmo de pronunciar uma palavra.</p>
+    <p>Através da nossa consultoria de imagem, ajudamos a identificar o seu estilo, compreender as cores que a valorizam e construir uma imagem coerente com a mulher que é e com a mulher que deseja representar.</p>
+    <ul class="lista"><li>Coloração pessoal</li><li>Análise de biotipo</li><li>Os sete estilos universais</li><li>Estratégia de imagem</li><li>Construção de looks</li><li>Guarda-roupa inteligente</li><li>Personal shopping</li></ul>
+    <a class="btn cheio" href="#consultoria">Quero transformar a minha imagem →</a>
+   </div>
+   <img src="img/consultoria.jpg" alt="Consultoria de imagem Florescer">
+  </div>
+ </section>
+
+
+ <section class="premium">
+  <div class="wrap">
+   <span class="kicker" style="color:var(--ouro2)">Florescer apresenta</span>
+   <h2>Florescer Premium <em>On Demand®</em></h2>
+   <p class="lead">Consultoria e curadoria exclusiva ao seu encontro: a Florescer vai até si, com consultoria de imagem, curadoria de peças e orientação personalizada, no conforto do seu espaço.</p>
+   <div class="cartaz"><img src="img/premium-on-demand.jpg" alt="Florescer Premium On Demand"></div>
+   <p class="frase">"Não precisa de procurar a experiência. Nós vamos ao seu encontro."</p>
+   <a class="btn ouro" href="#privada">Agende a sua Experiência Premium →</a>
+  </div>
+ </section>
+
+ <section class="assina">
+  <div class="wrap">
+   <span class="kicker">Florescer</span>
+   <h2>A sua imagem <em>é a sua assinatura.</em></h2>
+   <p>Mais do que moda, uma expressão de identidade. Mais do que peças, uma curadoria pensada para mulheres que valorizam a sua presença.</p>
+   <div class="fr">Elegância não é excesso. É identidade.</div>
+   <p>Descubra uma experiência onde cada escolha tem intenção, cada detalhe tem significado e cada mulher é valorizada na sua individualidade.</p>
+  </div>
+ </section>
+
+ <section>
+  <div class="wrap split">
+   <img src="img/loja.jpg" alt="Atendimento privado Florescer">
+   <div>
+    <span class="kicker">Experiência privada</span>
+    <h2>Uma experiência <em>pensada para si.</em></h2>
+    <p>Acreditamos que a verdadeira exclusividade está na atenção aos detalhes.</p>
+    <p>Por isso, disponibilizamos um serviço de atendimento privado, onde cada mulher recebe acompanhamento personalizado na escolha das peças, composição de looks e construção da sua imagem.</p>
+    <div style="margin-top:28px"><a class="btn cheio" href="#privada">Solicitar atendimento privado →</a></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="verde centro">
+  <svg class="lotus-bg" viewBox="0 0 60 38"><use href="#lotus"/></svg>
+  <div class="wrap">
+   <h2>A nossa <em>missão.</em></h2>
+   <div class="fio" style="background:var(--ouro2)"></div>
+   <p class="lead">Valorizar a identidade feminina através de uma curadoria de moda especializada, da consultoria de imagem e de experiências exclusivas, promovendo confiança, autenticidade e elegância em cada mulher.</p>
+   <p class="lead" style="margin-top:14px">Ser uma referência em moda, identidade e consultoria de imagem, reconhecida por transformar a forma como a mulher se vê, se posiciona e se apresenta ao mundo.</p>
+   <p class="lead serif" style="margin-top:22px;font-size:28px;font-style:italic;color:var(--ouro2)">Elegância com identidade. Excelência com propósito.</p>
+  </div>
+ </section>
+
+ <section>
+  <div class="wrap fund">
+   <div class="ft"></div>
+   <div>
+    <span class="kicker">A mulher por detrás da marca</span>
+    <h2>A visão que deu origem <em>à Florescer.</em></h2>
+    <p style="margin:22px 0 14px">A Florescer representa uma visão de moda que vai além das tendências: valorizar a mulher na sua individualidade, identidade e presença.</p>
+    <p style="margin-bottom:14px">A Deisy, fundadora da Florescer, acredita que cada mulher merece vestir-se com intenção. Foi dessa convicção que nasceu a Florescer: uma marca que une moda, consultoria de imagem e experiências personalizadas.</p><p style="margin-bottom:30px">Cada peça é escolhida por ela, e cada atendimento é pensado para que a mulher se sinta confiante, autêntica e elegante, na sua melhor versão.</p>
+    <a class="btn vazio" href="#marca">Conheça a nossa história</a>
+   </div>
+  </div>
+ </section>
+
+ <section class="convite">
+  <div class="wrap">
+   <svg viewBox="0 0 60 38" width="64" fill="none" stroke="#d9b66f" stroke-width="1.2"><use href="#lotus"/></svg>
+   <h2 style="margin-top:14px">O seu próximo capítulo <em>começa aqui.</em></h2>
+   <p>Descubra uma nova forma de viver a moda, valorizar a sua imagem e expressar a sua identidade.</p>
+   <a class="btn claro" href="#contactos">Entrar em contacto →</a>
+   <div class="assin">FLORESCER — MODA · IDENTIDADE · IMAGEM</div>
+  </div>
+ </section>
+</div>
+
+<!-- ============ A MARCA ============ -->
+<div class="page" id="p-marca">
+ <div class="cab img" style="background-image:linear-gradient(rgba(31,40,22,.74),rgba(31,40,22,.80)),url(img/logo-parede.jpg);background-position:center,50% 35%"><div class="wrap"><span class="kicker">A Marca</span><h1>História, missão, <em style="color:var(--ouro)">visão e valores</em></h1><p>Uma marca com identidade, autoridade e uma experiência própria.</p></div></div>
+ <section>
+  <div class="wrap split">
+   <img src="img/missao.jpg" alt="Florescer">
+   <div>
+    <span class="kicker">A nossa missão</span>
+    <h2>Valorizar a <em>identidade feminina.</em></h2>
+    <p style="margin-top:20px">Valorizar a identidade feminina através de uma curadoria de moda especializada e de serviços de consultoria de imagem, proporcionando experiências personalizadas que reforçam a confiança, a autenticidade e a elegância de cada mulher.</p>
+    <span class="kicker" style="margin-top:34px">A nossa visão</span>
+    <p>Ser uma referência em moda, identidade e consultoria de imagem, reconhecida por transformar a forma como a mulher se vê, se posiciona e se apresenta ao mundo.</p>
+   </div>
+  </div>
+ </section>
+ <section style="background:var(--creme2)">
+  <div class="wrap centro">
+   <span class="kicker">Os nossos valores</span><h2>O que nos <em>guia.</em></h2>
+   <div class="valores" style="text-align:left">
+    <div class="val"><i>01</i><b>EXCELÊNCIA</b><p>Cuidamos de cada detalhe para oferecer qualidade, sofisticação e uma experiência única.</p></div>
+    <div class="val"><i>02</i><b>RESPEITO</b><p>Valorizamos a individualidade, a história e a essência de cada mulher.</p></div>
+    <div class="val"><i>03</i><b>AUTENTICIDADE</b><p>Acreditamos na beleza real, que traduz identidade e propósito.</p></div>
+    <div class="val"><i>04</i><b>VALORIZAÇÃO FEMININA</b><p>Incentivamos o autocuidado, a autoestima e a confiança em todas as fases da vida.</p></div>
+    <div class="val"><i>05</i><b>COMPROMISSO</b><p>Entregamos mais do que moda: entregamos acolhimento, orientação e transformação.</p></div>
+    <div class="val"><i>06</i><b>PROPÓSITO</b><p>Servir mulheres de forma que a moda seja uma aliada no seu posicionamento e na realização dos seus sonhos.</p></div>
+   </div>
+   <p class="serif" style="margin-top:46px;font-size:28px;font-style:italic;color:var(--ouro)">Elegância com identidade, excelência com propósito.</p>
+  </div>
+ </section>
+ <section>
+  <div class="wrap fund">
+   <div class="ft"></div>
+   <div>
+    <span class="kicker">A mulher por detrás da marca</span>
+    <h2>Deisy, <em>a fundadora.</em></h2>
+    <p style="margin:22px 0 14px">A Florescer representa uma visão de moda que vai além das tendências: valorizar a mulher na sua individualidade, identidade e presença.</p>
+    <p style="margin-bottom:14px">A Deisy, fundadora da Florescer, acredita que cada mulher merece vestir-se com intenção. Foi dessa convicção que nasceu a Florescer: uma marca que une moda, consultoria de imagem e experiências personalizadas.</p><p style="margin-bottom:30px">Cada peça é escolhida por ela, e cada atendimento é pensado para que a mulher se sinta confiante, autêntica e elegante, na sua melhor versão.</p><p class="serif" style="font-size:34px;font-style:italic;color:var(--ouro)">Deisy</p>
+   </div>
+  </div>
+ </section>
+</div>
+
+<!-- ============ COLEÇÕES ============ -->
+<div class="page" id="p-colecoes">
+ <div class="cab img" style="background-image:linear-gradient(rgba(31,40,22,.74),rgba(31,40,22,.80)),url(img/loja.jpg);background-position:center,50% 50%"><div class="wrap"><span class="kicker">Curadoria Florescer</span><h1>Escolhas que <em style="color:var(--ouro)">revelam identidade</em></h1><p>Uma seleção de peças pensada para mulheres que valorizam qualidade, elegância e versatilidade.</p></div></div>
+ <section>
+  <div class="wrap centro">
+   <div class="cats" id="filtros" style="margin-top:0"></div>
+   <div class="loja" id="loja"><div class="peca" data-c="Novidades Vestidos"><div class="f"><img src="img/p15.jpg" alt="Vestido Chemise Logan"><span class="tag">Novo</span><span class="add">Escolher tamanho</span></div><h3>Vestido Chemise Logan</h3><div class="pr">88,95 €</div></div><div class="peca" data-c="Festa Vestidos"><div class="f"><img src="img/p03.jpg" alt="Vestido Longo em Chiffon com Babados"><span class="tag">Festa</span><span class="add">Escolher tamanho</span></div><h3>Vestido Longo em Chiffon com Babados</h3><div class="pr">Novidade</div></div><div class="peca" data-c="Festa Vestidos"><div class="f"><img src="img/p01.jpg" alt="Vestido Cai-cai Plissado com Choker"><span class="add">Escolher tamanho</span></div><h3>Vestido Cai-cai Plissado com Choker</h3><div class="pr">197,85 €</div></div><div class="peca" data-c="Festa Vestidos"><div class="f"><img src="img/p09.jpg" alt="Vestido em Renda com Mangas Capa"><span class="tag">Cerimónia</span><span class="add">Escolher tamanho</span></div><h3>Vestido em Renda com Mangas Capa</h3><div class="pr">165,85 €</div></div><div class="peca" data-c="Conjuntos Novidades"><div class="f"><img src="img/p18.jpg" alt="Conjunto Peplum Nude com Fivela"><span class="tag">Essencial</span><span class="add">Escolher tamanho</span></div><h3>Conjunto Peplum Nude com Fivela</h3><div class="pr">179,85 €</div></div><div class="peca" data-c="Conjuntos"><div class="f"><img src="img/p14.jpg" alt="Conjunto Alfaiataria Marfim"><span class="add">Escolher tamanho</span></div><h3>Conjunto Alfaiataria Marfim</h3><div class="pr">Novidade</div></div><div class="peca" data-c="Blusas"><div class="f"><img src="img/p21.jpg" alt="Blusa Paola Drapeada · Bordeaux"><span class="add">Escolher tamanho</span></div><h3>Blusa Paola Drapeada · Bordeaux</h3><div class="pr">49,85 €</div></div><div class="peca" data-c="Blusas"><div class="f"><img src="img/p20.jpg" alt="Blusa com Babados · Caramelo"><span class="add">Escolher tamanho</span></div><h3>Blusa com Babados · Caramelo</h3><div class="pr">Novidade</div></div><div class="peca" data-c="Calças"><div class="f"><img src="img/p23.jpg" alt="Calça Pantalona de Alfaiataria"><span class="add">Escolher tamanho</span></div><h3>Calça Pantalona de Alfaiataria</h3><div class="pr">56,85 €</div></div><div class="peca" data-c="Calças Novidades"><div class="f"><img src="img/p24.jpg" alt="Calça Pantalona Camel"><span class="add">Escolher tamanho</span></div><h3>Calça Pantalona Camel</h3><div class="pr">Novidade</div></div><div class="peca" data-c="Acessórios"><div class="f"><img src="img/p25.jpg" alt="Brincos Dourados Esculturais"><span class="add">Escolher tamanho</span></div><h3>Brincos Dourados Esculturais</h3><div class="pr">Banho de ouro 18K</div></div><div class="peca" data-c="Semijoias"><div class="f"><img src="img/p27.jpg" alt="Colar Rígido Dourado"><span class="add">Escolher tamanho</span></div><h3>Colar Rígido Dourado</h3><div class="pr">Semijoia</div></div><div class="peca" data-c="Semijoias Acessórios"><div class="f"><img src="img/p30.jpg" alt="Colar de Contas Âmbar"><span class="add">Escolher tamanho</span></div><h3>Colar de Contas Âmbar</h3><div class="pr">Semijoia</div></div><div class="peca" data-c="Festa Vestidos"><div class="f"><img src="img/p13.jpg" alt="Vestido Longo Celeste Sage"><span class="add">Escolher tamanho</span></div><h3>Vestido Longo Celeste Sage</h3><div class="pr">165,85 €</div></div><div class="peca" data-c="Vestidos"><div class="f"><img src="img/p31.jpg" alt="Vestido Navy com Laço"><span class="add">Escolher tamanho</span></div><h3>Vestido Navy com Laço</h3><div class="pr">Novidade</div></div><div class="peca" data-c="Festa Vestidos"><div class="f"><img src="img/p12.jpg" alt="Vestido de Cerimónia Lilás"><span class="add">Escolher tamanho</span></div><h3>Vestido de Cerimónia Lilás</h3><div class="pr">189,00 €</div></div></div>
+   <div class="cards">
+    <div class="card" style="background-image:url(img/novidades.jpg)"><div><h3>Novidades</h3><span>As nossas últimas escolhas.</span></div></div>
+    <div class="card" style="background-image:url(img/acessorios.jpg)"><div><h3>Acessórios</h3><span>Detalhes que elevam o seu look.</span></div></div>
+    <div class="card" style="background-image:url(img/essencial.jpg)"><div><h3>Coleção Essencial</h3><span>Elegância para o dia a dia.</span></div></div>
+   </div>
+   <p style="margin-top:50px"><a class="btn vazio" href="#privada">Precisa de ajuda a escolher? Atendimento privado →</a></p>
+  </div>
+ </section>
+</div>
+
+<!-- ============ CONSULTORIA ============ -->
+<div class="page" id="p-consultoria">
+ <div class="cab img" style="background-image:linear-gradient(rgba(31,40,22,.74),rgba(31,40,22,.80)),url(img/consultoria.jpg);background-position:center,50% 22%"><div class="wrap"><span class="kicker">Florescer Image</span><h1>A sua imagem <em style="color:var(--ouro)">merece intenção</em></h1><p>A sua imagem comunica antes mesmo de pronunciar uma palavra.</p></div></div>
+ <section>
+  <div class="wrap split">
+   <div>
+    <p>Através da nossa consultoria de imagem, ajudamos a identificar o seu estilo, compreender as cores que a valorizam e construir uma imagem coerente com a mulher que é e com a mulher que deseja representar.</p>
+    <ul class="lista"><li>Coloração pessoal</li><li>Análise de biotipo</li><li>Os sete estilos universais</li><li>Estratégia de imagem</li><li>Construção de looks</li><li>Guarda-roupa inteligente</li><li>Personal shopping</li></ul>
+    <p>Consultoria de imagem premium mediante contacto e agendamento.</p>
+    <div style="margin-top:26px"><a class="btn cheio" href="#contactos">Quero transformar a minha imagem →</a></div>
+   </div>
+   <img src="img/consultoria.jpg" alt="Consultoria de imagem Florescer">
+  </div>
+ </section>
+
+ <section style="background:var(--creme2)">
+  <div class="wrap centro">
+   <span class="kicker">Os serviços exclusivos da Florescer</span><h2>Moda, imagem e <em>acompanhamento.</em></h2>
+   <div class="excl">
+    <div><div class="im"><img src="img/consultoria.jpg" alt=""></div><h3>Consultoria de imagem</h3><p>Coloração pessoal, estilo, biotipo e estratégia de imagem.</p></div>
+    <div><div class="im"><img src="img/loja.jpg" alt=""></div><h3>Personal shopping</h3><p>Seleção personalizada de peças e construção de looks.</p></div>
+    <div><div class="im"><img src="img/fundo-atelier.jpg" alt=""></div><h3>Experiência privada</h3><p>Atendimento individual mediante agendamento.</p></div>
+    <div><div class="im"><img src="img/p14.jpg" alt="" style="object-position:50% 25%"></div><h3>Guarda-roupa estratégico</h3><p>Organização, seleção e criação de um guarda-roupa funcional.</p></div>
+   </div>
+   <p style="margin-top:46px"><a class="btn cheio" href="#contactos">Marcar a minha consultoria →</a></p>
+  </div>
+ </section>
+</div>
+
+<!-- ============ EXPERIÊNCIA PRIVADA ============ -->
+<div class="page" id="p-privada">
+ <div class="cab img" style="background-image:linear-gradient(rgba(31,40,22,.74),rgba(31,40,22,.80)),url(img/fundo-atelier.jpg);background-position:center,50% 50%"><div class="wrap"><span class="kicker">Experiência privada</span><h1>Uma experiência <em style="color:var(--ouro)">pensada para si</em></h1><p>Atendimento individual e personal shopping, por marcação.</p></div></div>
+ <section>
+  <div class="wrap split">
+   <img src="img/loja.jpg" alt="Atendimento privado">
+   <div>
+    <p>Acreditamos que a verdadeira exclusividade está na atenção aos detalhes.</p>
+    <p>Por isso, disponibilizamos um serviço de atendimento privado, onde cada mulher recebe acompanhamento personalizado na escolha das peças, composição de looks e construção da sua imagem.</p>
+    <p>Atendimento privado por marcação.</p>
+    <div style="margin-top:26px"><a class="btn cheio" href="#contactos">Solicitar atendimento privado →</a></div>
+   </div>
+  </div>
+ </section>
+ <section class="premium">
+  <div class="wrap">
+   <span class="kicker" style="color:var(--ouro2)">Florescer Premium On Demand®</span>
+   <h2>A marca vai <em>até si.</em></h2>
+   <p class="lead">Mediante agendamento, a Florescer leva até si uma experiência exclusiva de moda e consultoria de imagem, pensada ao detalhe para valorizar a sua identidade, respeitar as suas preferências e transformar a forma como se apresenta ao mundo.</p>
+   <div class="cartaz"><img src="img/premium-on-demand.jpg" alt="Florescer Premium On Demand"></div>
+   <div class="inclui">
+    <div><b>Curadoria de peças selecionadas</b><span>Escolhidas a pensar no seu estilo.</span></div>
+    <div><b>Consultoria de imagem</b><span>Orientação personalizada no momento.</span></div>
+    <div><b>Composição de looks</b><span>Como combinar, vestir e acompanhar cada peça.</span></div>
+    <div><b>Personal shopping</b><span>As peças certas, sem sair de casa.</span></div>
+    <div><b>Seleção para ocasiões especiais</b><span>Casamentos, cerimónias, festas e eventos.</span></div>
+    <div><b>Acompanhamento individual</b><span>Uma experiência só sua, reservada.</span></div>
+   </div>
+   <p class="frase">"Não precisa de procurar a experiência. Nós vamos ao seu encontro."</p>
+   <a class="btn ouro" href="#contactos">Agende a sua Experiência Premium →</a>
+  </div>
+ </section>
+ <section style="background:var(--creme2)">
+  <div class="wrap centro">
+   <span class="kicker">O percurso</span><h2>Uma relação que <em>não termina na compra.</em></h2>
+   <ol class="passos" style="text-align:left">
+    <li>Cliente descobre a marca no website.</li><li>Escolhe uma coleção ou serviço.</li><li>Entra em contacto ou agenda atendimento.</li>
+    <li>Recebe orientação personalizada.</li><li>Conclui a compra ou contrata a consultoria.</li><li>Recebe acompanhamento pós-venda.</li>
+   </ol>
+  </div>
+ </section>
+</div>
+
+<!-- ============ CONTACTOS ============ -->
+<div class="page" id="p-contactos">
+ <div class="cab img" style="background-image:linear-gradient(rgba(31,40,22,.74),rgba(31,40,22,.80)),url(img/deisy.jpg);background-position:center,50% 18%"><div class="wrap"><span class="kicker">Relacionamento</span><h1>O seu próximo capítulo <em style="color:var(--ouro)">começa aqui</em></h1><p>Descubra uma nova forma de viver a moda, valorizar a sua imagem e expressar a sua identidade.</p></div></div>
+ <section>
+  <div class="wrap centro">
+   <div class="contacto">
+    <div><b>WhatsApp</b><p class="nota">Atendimento rápido e personalizado</p></div>
+    <div><b>Formulário</b><p class="nota">Escreva-nos aqui em baixo</p></div>
+    <div><b>Redes sociais</b><p class="nota">Instagram · Facebook</p></div>
+   </div>
+   <form onsubmit="event.preventDefault();this.querySelector('.ok').style.display='block';this.querySelector('button').style.display='none'">
+    <input placeholder="O seu nome" required><input type="email" placeholder="Email" required><input placeholder="Telemóvel / WhatsApp">
+    <select><option>Pretendo…</option><option>Consultoria de imagem</option><option>Atendimento privado</option><option>Personal shopping</option><option>Outro assunto</option></select>
+    <textarea rows="4" placeholder="Mensagem"></textarea>
+    <button class="btn cheio" style="justify-content:center">Enviar pedido</button><p class="ok">Obrigada! Entraremos em contacto em breve ✦</p>
+   </form>
+  </div>
+ </section>
+</div>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="g">
+   <div><a href="#inicio" class="logo" style="align-items:flex-start"><svg viewBox="0 0 60 38" fill="none" stroke="#d9b66f" stroke-width="1.3"><use href="#lotus"/></svg><b>FLORESCER</b><small>MODA · IDENTIDADE · IMAGEM</small></a>
+    <p style="margin-top:18px;font-size:15px;max-width:280px;opacity:.9">Vista a sua essência. Revele a sua identidade.</p></div>
+   <div><h4>Explorar</h4><a href="#marca">A Marca</a><a href="#colecoes">Coleções</a><a href="#consultoria">Consultoria</a><a href="#privada">Experiência Privada</a></div>
+   <div><h4>Informação</h4><a>Envios</a><a>Trocas e devoluções</a><a>Perguntas frequentes</a><a>Privacidade</a><a>Termos e condições</a></div>
+   <div><h4>Contactos</h4><a href="#contactos">WhatsApp</a><a href="#contactos">Formulário</a><a href="#contactos">Redes sociais</a></div>
+  </div>
+  <div class="fim">© Florescer · Moda · Identidade · Imagem — pré-visualização</div>
+ </div>
+</footer>
+
+<script>
+function ir(){
+ const h=(location.hash||'#inicio').slice(1);
+ const id=document.getElementById('p-'+h)?h:'inicio';
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+id));
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===id));
+ document.getElementById('menu').classList.remove('aberto');
+ window.scrollTo(0,0);
+}
+addEventListener('hashchange',ir);ir();
+
+const CATS=["Todas","Novidades","Vestidos","Festa","Conjuntos","Blusas e camisas","Calças e saias","Acessórios","Semijoias"],K={"Blusas e camisas":"Blusas","Calças e saias":"Calças"};
+const fb=document.getElementById('filtros');
+CATS.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c;if(!i)b.classList.add('on');b.onclick=()=>{[...fb.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');const k=K[c]||c;document.querySelectorAll('.peca').forEach(p=>p.classList.toggle('esc',c!=='Todas'&&!p.dataset.c.split(' ').includes(k)))};fb.append(b)});
+</script>
 </body>
 </html>
