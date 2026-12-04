@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>A Marca · Florescer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.cab-pag{background:var(--verde2);color:var(--creme);text-align:center;justify-content:center;align-items:center;min-height:100vh}
+.cab-pag .lot{width:110px;height:74px;color:var(--ouro);margin:0 auto 26px}
+.cab-pag .lot path{stroke-dasharray:160;stroke-dashoffset:160;animation:desenha 2.6s var(--ease) .6s forwards}
+@keyframes desenha{to{stroke-dashoffset:0}}
+.cab-pag h1{font-size:clamp(50px,8vw,130px)}
+.cab-pag p{margin:0 auto}
+/* manifesto: as palavras acendem com o scroll */
+.manifesto{background:var(--verde2);color:var(--creme);padding:60px 0 160px}
+.manifesto p{font:400 clamp(30px,4vw,58px)/1.25 var(--d);max-width:1100px;margin:auto}
+.manifesto p span{opacity:.14;transition:opacity .4s}
+.manifesto p span.acesa{opacity:1}.manifesto p span.ouro{color:var(--ouro2);font-style:italic}
+/* missão e visão */
+.mv{display:grid;grid-template-columns:1fr 1fr;min-height:90vh}
+.mv .foto{position:relative;overflow:hidden}.mv .foto img{position:absolute;inset:0;width:100%;height:120%;object-fit:cover;object-position:50% 20%}
+.mv .txt{padding:110px 70px;display:flex;flex-direction:column;justify-content:center;gap:50px}
+.mv h2{font-size:clamp(38px,4vw,58px);color:var(--verde);margin:10px 0 14px}.mv h2 em{color:var(--ouro)}
+.mv p{color:var(--suave);font-size:17px;max-width:520px}
+/* valores */
+.valores{background:var(--areia);padding:120px 0}
+.valores h2{font-size:clamp(42px,5vw,76px);color:var(--verde);text-align:center;margin:12px 0 60px}.valores h2 em{color:var(--ouro)}
+.vg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;perspective:1200px}
+.v{background:var(--creme);color:var(--tinta);padding:40px 34px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .7s var(--ease),background .4s,color .4s;transform-style:preserve-3d}
+.v:hover{transform:rotateX(6deg) rotateY(-6deg) translateZ(20px);background:var(--verde);color:var(--creme)}
+.v .n{font:italic 400 46px/1 var(--d);color:var(--ouro)}
+.v h3{font-size:32px;margin:30px 0 10px}.v p{font-size:15px;opacity:.75}
+/* fundadora */
+.fundadora{padding:130px 0}
+.fundadora .grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:center}
+.fundadora .ph{aspect-ratio:4/5;position:relative;overflow:hidden;border-radius:4px}.fundadora .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;transition:transform 1.4s var(--ease)}.fundadora .ph:hover img{transform:scale(1.05)}.fundadora .ph::after{content:"";position:absolute;inset:14px;border:1px solid #e3cb9499;pointer-events:none}
+.fundadora .ph span{font:italic 400 26px/1.2 var(--d);color:var(--suave)}
+.fundadora h2{font-size:clamp(38px,4.4vw,64px);color:var(--verde);margin:12px 0 22px}.fundadora h2 em{color:var(--ouro)}
+.fundadora p{color:var(--suave);font-size:17px;margin-bottom:16px;max-width:600px}
+.assin{font:italic 400 44px/1 var(--d);color:var(--ouro);margin-top:20px}
+@media (max-width:900px){
+  .mv{grid-template-columns:1fr}.mv .foto{min-height:60vh}.mv .txt{padding:60px 22px}
+  .vg{grid-template-columns:1fr}.valores,.fundadora{padding:80px 0}
+  .fundadora .grid{grid-template-columns:1fr;gap:30px}
+  .manifesto{padding:30px 0 100px}
+}
+</style>
+</head>
+<body class="escuro" data-pag="marca">
+
+<section class="cab-pag"><div class="wrap">
+  <svg class="lot" viewBox="0 0 60 40"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M30 4c6 7 6 20 0 30-6-10-6-23 0-30z"/><path d="M30 34c-3-9-10-17-19-20 0 11 8 19 19 20z"/><path d="M30 34c3-9 10-17 19-20 0 11-8 19-19 20z"/><path d="M30 34C23 30 12 28 3 30c6 5 17 7 27 4z"/><path d="M30 34c7-4 18-6 27-4-6 5-17 7-27 4z"/></g></svg>
+  <div class="eyebrow rv">A essência Florescer</div>
+  <h1><span class="linha-txt"><span>Mais do que vestir,</span></span><span class="linha-txt"><span>é <em>revelar quem somos</em>.</span></span></h1>
+</div></section>
+
+<section class="manifesto"><div class="wrap"><p id="manif">A Florescer nasce da convicção de que cada mulher tem uma identidade única e merece expressá-la através da sua imagem. Selecionamos cuidadosamente cada peça e desenvolvemos experiências personalizadas que unem moda, conhecimento e valorização feminina. Não acreditamos numa elegância imposta por tendências, mas numa elegância construída através da *identidade.*</p></div></section>
+
+<section class="mv" style="background:var(--creme)">
+  <div class="foto"><img id="par" src="img/p09.jpg" alt=""></div>
+  <div class="txt">
+    <div class="rv"><div class="eyebrow">A nossa missão</div><h2>Moda com <em>propósito</em></h2><p>Servir mulheres de forma que a moda seja uma aliada no seu posicionamento e na realização dos seus sonhos.</p></div>
+    <div class="rv"><div class="eyebrow">A nossa visão</div><h2>Uma <em>referência</em></h2><p>Ser uma referência em moda, identidade e consultoria de imagem, reconhecida por transformar a forma como a mulher se vê, se posiciona e se apresenta ao mundo.</p></div>
+  </div>
+</section>
+
+<section class="valores"><div class="wrap">
+  <div class="eyebrow rv" style="text-align:center">Os nossos valores</div>
+  <h2 class="rv">Elegância com identidade, <em>excelência com propósito</em></h2>
+  <div class="vg">
+    <div class="v rv" data-cursor><span class="n">01</span><div><h3>Excelência</h3><p>Cuidamos de cada detalhe para oferecer qualidade, sofisticação e uma experiência única.</p></div></div>
+    <div class="v rv" data-cursor><span class="n">02</span><div><h3>Respeito</h3><p>Valorizamos a individualidade, a história e a essência de cada mulher.</p></div></div>
+    <div class="v rv" data-cursor><span class="n">03</span><div><h3>Autenticidade</h3><p>Acreditamos na beleza real, que traduz identidade e propósito.</p></div></div>
+    <div class="v rv" data-cursor><span class="n">04</span><div><h3>Valorização feminina</h3><p>Incentivamos o autocuidado, a autoestima e a confiança em todas as fases da vida.</p></div></div>
+    <div class="v rv" data-cursor><span class="n">05</span><div><h3>Compromisso</h3><p>Entregamos mais do que moda: acolhimento, orientação e transformação.</p></div></div>
+    <div class="v rv" data-cursor><span class="n">06</span><div><h3>Propósito</h3><p>Que a moda seja uma aliada no posicionamento e na realização dos sonhos de cada mulher.</p></div></div>
+  </div>
+</div></section>
+
+<section class="fundadora" style="background:var(--creme)"><div class="wrap grid">
+  <div class="ph rv"><img src="img/p00.jpg" alt="Deisy, fundadora da Florescer"></div>
+  <div class="rv">
+    <div class="eyebrow">A fundadora</div>
+    <h2>A mulher por trás da <em>Florescer</em></h2>
+    <p>A Florescer é um universo de moda, identidade e imagem criado para mulheres que reconhecem o valor da elegância e da autenticidade.</p>
+    <p>Através de uma curadoria especializada, consultoria de imagem e experiências personalizadas, ajudamos cada mulher a expressar a sua essência com confiança, sofisticação e presença.</p>
+    <div class="assin">Deisy</div>
+    <a class="btn verde" style="margin-top:30px" href="experiencia.html" data-cursor>Viver a Experiência Privada</a>
+  </div>
+</div></section>
+
+<footer data-auto></footer>
+<script src="app.js"></script>
+<script>
+const m=document.getElementById('manif');
+m.innerHTML=m.textContent.split(' ').map(w=>w.startsWith('*')?`<span class="ouro">${w.replace(/\*/g,'')}</span>`:`<span>${w}</span>`).join(' ');
+const ws=[...m.querySelectorAll('span')], par=document.getElementById('par');
+function acende(){const r=m.getBoundingClientRect(), t=(innerHeight*.85-r.top)/(r.height+innerHeight*.3);const n=Math.floor(Math.max(0,Math.min(1,t))*ws.length);ws.forEach((w,i)=>w.classList.toggle('acesa',i<n));
+  const pr=par.parentElement.getBoundingClientRect();par.style.transform=`translateY(${-(pr.top/innerHeight)*60-60}px)`}
+addEventListener('scroll',acende,{passive:true});acende();
+</script>
+</body>
+</html>

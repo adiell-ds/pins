@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Coleções · Florescer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+html,body{height:100%;overflow:hidden}
+body{background:var(--creme)}
+.palco{position:fixed;inset:0;overflow:hidden;background:radial-gradient(70% 60% at 50% 58%,var(--tom,#e9e1cf) 0%,var(--creme) 70%);transition:background 1s}
+.palco::before{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(0deg,#0000000d,transparent)}
+.fundo-nome{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font:italic 400 clamp(90px,19vw,300px)/.8 var(--d);white-space:nowrap;color:transparent;-webkit-text-stroke:1px #1f3a2e22;pointer-events:none;transition:opacity .6s}
+.categorias{position:absolute;top:96px;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:5;flex-wrap:wrap;padding:0 16px}
+.categorias button{font:400 11px/1 var(--s);letter-spacing:.2em;text-transform:uppercase;padding:10px 16px;border:1px solid var(--linha);border-radius:999px;background:#fff8;transition:.3s}
+.categorias button.on{background:var(--verde);color:var(--creme);border-color:var(--verde)}
+.desfile{position:absolute;left:0;right:0;top:140px;bottom:188px;perspective:1600px}
+.modelo{position:absolute;left:50%;bottom:0;height:100%;transform-origin:50% 100%;transition:transform 1.1s var(--ease),opacity 1s var(--ease),filter 1s var(--ease);cursor:pointer;will-change:transform}
+.modelo img{height:100%;width:auto;max-width:none;filter:drop-shadow(0 24px 30px #0003);user-select:none;-webkit-user-drag:none}
+.modelo .sombra{position:absolute;left:10%;right:10%;bottom:-6px;height:16px;background:radial-gradient(closest-side,#0004,transparent);z-index:-1}
+/* informação do vestido ativo */
+.info{position:absolute;left:max(24px,calc((100vw - 1280px)/2 + 24px));top:50%;transform:translateY(-50%);z-index:6;width:300px}
+.info .n{font:italic 400 20px/1 var(--d);color:var(--ouro)}
+.info h1{font-size:clamp(34px,3.4vw,52px);color:var(--verde);margin:10px 0 12px;min-height:2.1em}
+.info .preco{font:400 22px/1 var(--d);margin-bottom:18px}
+.info .cor-l{font:400 10.5px/1 var(--s);letter-spacing:.2em;text-transform:uppercase;color:var(--suave);margin-bottom:10px}
+.cores{display:flex;gap:10px;margin-bottom:22px}
+.cores button{width:30px;height:30px;border-radius:50%;border:1px solid #0002;position:relative;transition:transform .3s}
+.cores button.on::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--verde)}
+.cores button:hover{transform:scale(1.12)}
+.tamanhos{display:flex;gap:6px;margin-bottom:22px}
+.tamanhos button{width:40px;height:40px;border:1px solid var(--linha);font-size:13px;transition:.25s}.tamanhos button.on,.tamanhos button:hover{background:var(--verde);color:var(--creme);border-color:var(--verde)}
+.info .acoes{display:grid;gap:10px;grid-template-columns:1fr 1fr}.info .acoes #bSaco{grid-column:1/-1}.info .acoes .btn{padding:15px 10px}
+.fade{transition:opacity .45s,transform .45s}.fade.troca{opacity:0;transform:translateY(10px)}
+.lado{position:absolute;right:max(24px,calc((100vw - 1280px)/2 + 24px));top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;align-items:flex-end;gap:16px}
+.contador{font:400 13px/1 var(--s);letter-spacing:.2em}.contador b{font:400 54px/1 var(--d);letter-spacing:0;color:var(--verde);display:block;text-align:right}
+.setas{display:flex;gap:10px}
+.setas button{width:56px;height:56px;border-radius:50%;border:1px solid var(--verde);display:grid;place-items:center;transition:.3s}
+.setas button:hover{background:var(--verde);color:var(--creme)}
+.setas svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.4}
+.dica{font:400 10px/1.4 var(--s);letter-spacing:.2em;text-transform:uppercase;color:var(--suave);text-align:right;max-width:150px}
+/* faixa de produtos (como no vídeo) */
+.faixa-prod{position:absolute;left:0;right:0;bottom:0;height:172px;background:#fffffff2;border-top:1px solid var(--linha);z-index:7;overflow:hidden}
+.trilho{display:flex;gap:12px;padding:14px 24px;height:100%;transition:transform .9s var(--ease)}
+.mini{flex:none;width:250px;display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;padding:8px;border:1px solid transparent;border-radius:10px;cursor:pointer;transition:.35s;background:#fff}
+.mini img{width:96px;height:124px;object-fit:cover;object-position:50% 18%;border-radius:6px}
+.mini b{display:block;font:500 17px/1.15 var(--d);margin-bottom:6px}
+.mini span{font-size:13px;color:var(--suave)}
+.mini.on{border-color:var(--verde);box-shadow:0 10px 24px #1f3a2e1f}
+/* adicionado */
+.toast{position:fixed;left:50%;top:96px;transform:translate(-50%,-30px);opacity:0;z-index:70;background:var(--verde);color:var(--creme);padding:14px 22px;font-size:13px;letter-spacing:.06em;transition:.5s var(--ease);pointer-events:none}
+.toast.on{transform:translate(-50%,0);opacity:1}
+/* ver de perto */
+.perto{position:fixed;inset:0;z-index:85;background:#13251cf2;display:none;align-items:center;justify-content:center;cursor:zoom-out}
+.perto.on{display:flex}.perto img{max-height:92vh;max-width:92vw;object-fit:contain;transition:transform .2s}
+.perto .x{position:absolute;top:20px;right:26px;color:var(--creme);font-size:34px}
+@media (max-width:900px){
+  .categorias{top:76px;gap:6px}.categorias button{padding:8px 11px;font-size:9.5px;letter-spacing:.14em}
+  .desfile{top:120px;bottom:330px}
+  .info{left:16px;right:16px;top:auto;bottom:118px;transform:none;width:auto;display:grid;grid-template-columns:1fr auto;column-gap:10px;align-items:end}
+  .info h1{font-size:26px;min-height:0;margin:4px 0 6px}.info .preco{font-size:18px;margin:0}
+  .info .n,.info h1,.info .preco{grid-column:1}.info .cor-l{display:none}
+  .cores{grid-column:2;grid-row:2/4;margin:0;gap:8px}.cores button{width:24px;height:24px}
+  .tamanhos{display:none}
+  .info .acoes{grid-column:1/-1;grid-template-columns:1fr 1fr;margin-top:12px}.info .acoes .btn{padding:13px 8px;font-size:10px;letter-spacing:.14em}
+  .lado{top:122px;transform:none;right:16px}.contador b{font-size:34px}.setas,.dica{display:none}
+  .faixa-prod{height:104px}.mini{width:200px;grid-template-columns:58px 1fr;padding:6px}.mini img{width:58px;height:76px}.mini b{font-size:14px}.trilho{padding:12px 16px}
+  .fundo-nome{top:36%}
+}
+
+/* 360 */
+.b360{display:none}.b360.on{display:inline-flex}
+.selo360{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);background:var(--ouro);color:var(--verde2);font:500 11px/1 var(--s);letter-spacing:.18em;padding:8px 12px;border-radius:999px;white-space:nowrap;animation:pulsa 2s infinite}
+@keyframes pulsa{50%{box-shadow:0 0 0 10px #c6a15b33}}
+.v360{position:fixed;inset:0;z-index:86;background:radial-gradient(70% 70% at 50% 55%,#2c4d3d,var(--verde2) 70%);color:var(--creme);display:none;flex-direction:column;align-items:center;justify-content:center;cursor:grab;user-select:none}
+.v360.on{display:flex}.v360:active{cursor:grabbing}
+.v360 .palco360{height:76vh;position:relative}.v360 .palco360 img{height:100%;width:auto;pointer-events:none;filter:drop-shadow(0 30px 40px #0006)}
+.v360 .chao{position:absolute;left:50%;bottom:-14px;width:70%;height:28px;transform:translateX(-50%);background:radial-gradient(closest-side,#0007,transparent)}
+.v360 .topo360{position:absolute;top:22px;left:24px;right:24px;display:flex;justify-content:space-between;align-items:center}
+.v360 .topo360 b{font:400 26px/1 var(--d)}.v360 .topo360 small{display:block;font:400 10px/1.4 var(--s);letter-spacing:.24em;text-transform:uppercase;color:var(--ouro2)}
+.v360 .x{font-size:34px;line-height:1}
+.v360 .baixo{position:absolute;bottom:26px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:12px}
+.v360 input[type=range]{width:min(420px,80vw);accent-color:var(--ouro)}
+.v360 .dica{font:400 11px/1 var(--s);letter-spacing:.24em;text-transform:uppercase;opacity:.75}
+.v360 .graus{position:absolute;right:28px;top:50%;font:italic 400 60px/1 var(--d);color:var(--ouro2);opacity:.8}
+@media (max-width:900px){.v360 .palco360{height:68vh}.v360 .graus{display:none}}
+</style>
+</head>
+<body data-pag="colecoes" data-solido="1">
+
+<div class="palco" id="palco">
+  <div class="fundo-nome" id="fundoNome">Festa</div>
+  <div class="categorias" id="cats"></div>
+  <div class="desfile" id="desfile"></div>
+
+  <div class="info">
+    <div class="n fade" id="iN">01 · Festa</div>
+    <h1 class="fade" id="iNome">Vestido</h1>
+    <div class="preco fade" id="iPreco"></div>
+    <div class="cor-l" id="iCor">Cor</div>
+    <div class="cores" id="iCores"></div>
+    <div class="tamanhos" id="iTam"><button>XS</button><button>S</button><button class="on">M</button><button>L</button><button>XL</button></div>
+    <div class="acoes"><button class="btn verde" id="bSaco" data-cursor>Adicionar ao saco</button><button class="btn" id="bPerto" data-cursor>Ver de perto</button><button class="btn ouro b360" id="b360" data-cursor>360°</button></div>
+  </div>
+
+  <div class="lado">
+    <div class="contador"><b id="cAtual">01</b><span id="cTotal">/ 09</span></div>
+    <div class="setas"><button id="ant" aria-label="Anterior" data-cursor><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="seg" aria-label="Próximo" data-cursor><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <div class="dica">Faça scroll, deslize ou use as setas</div>
+  </div>
+
+  <div class="faixa-prod"><div class="trilho" id="trilho"></div></div>
+</div>
+<div class="toast" id="toast">Adicionado ao saco ✦</div>
+<div class="v360" id="v360">
+  <div class="topo360"><div><small>Vista 360° · arraste para rodar</small><b id="n360">Vestido</b></div><button class="x" id="x360" aria-label="Fechar">×</button></div>
+  <div class="palco360"><img id="img360" alt=""><span class="chao"></span></div>
+  <div class="graus" id="g360">0°</div>
+  <div class="baixo"><input type="range" id="r360" min="0" max="73" value="0"><span class="dica">Arraste o vestido ou use a barra</span></div>
+</div>
+<div class="perto" id="perto"><span class="x">×</span><img id="pertoImg" alt=""></div>
+
+<script src="app.js"></script>
+<script>
+// cores: as variantes reais de cada peça (quando há foto da variante, a imagem troca)
+const COL={
+ "Festa":[
+  {id:"p03",nome:"Vestido Longo em Chiffon com Babados",preco:"",cores:[["Azul petróleo","#1f6f73"]],tom:"#cfe2df",giro:74},
+  {id:"p01",nome:"Vestido Cai-cai Plissado com Choker",preco:"197,85 €",cores:[["Azul aço","#3d5560"]],tom:"#d7dfe2"},
+  {id:"p02",nome:"Vestido Um Ombro Plissado",preco:"",cores:[["Coral","#e2553b"]],tom:"#f3d9cf"},
+  {id:"p09",nome:"Vestido em Renda com Mangas Capa",preco:"165,85 €",cores:[["Bordeaux","#8b1a2b"]],tom:"#efd6d6"},
+  {id:"p13",nome:"Vestido Longo Celeste Sage",preco:"165,85 €",cores:[["Celeste","#9fbfad"]],tom:"#dbe9e1"},
+  {id:"p08",nome:"Vestido Um Ombro em Camadas",preco:"187,85 €",cores:[["Sálvia","#86a58f"],["Azul-marinho","#1f2a44"],["Azul-céu","#79a7d8"]],tom:"#dfe8df"},
+  {id:"p04",nome:"Vestido em Chiffon com Mangas Capa",preco:"197,85 €",cores:[["Verde-oliva","#4f6b4a"]],tom:"#dde3d2"},
+  {id:"p05",nome:"Vestido Plissado Floral Verde-Musgo",preco:"192,85 €",cores:[["Verde-musgo","#7d8f5b"]],tom:"#e3e8d4"},
+  {id:"p12",nome:"Vestido de Cerimónia Lilás",preco:"189,00 €",cores:[["Lilás","#9a7bb4"]],tom:"#e6dcee"}],
+ "Dia a dia":[
+  {id:"p15",nome:"Vestido Chemise Logan",preco:"88,95 €",cores:[["Castanho","#5b4436"]],tom:"#e8ddd2"},
+  {id:"p14",nome:"Conjunto Alfaiataria Marfim",preco:"",cores:[["Marfim","#efe6d6"]],tom:"#efe9de"},
+  {id:"p18",nome:"Conjunto Peplum Nude com Fivela",preco:"179,85 €",cores:[["Nude","#d7b9a0"]],tom:"#efe2d6"},
+  {id:"p23",nome:"Calça Pantalona de Alfaiataria",preco:"56,85 €",cores:[["Bege","#cbb79a"]],tom:"#ece4d6"}]
+};
+let cat="Festa", L=COL[cat], at=0, bloqueio=false;
+const $=id=>document.getElementById(id), des=$('desfile'), tr=$('trilho');
+// categorias
+Object.keys(COL).forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>mudaCat(c);$('cats').append(b)});
+function mudaCat(c){cat=c;L=COL[c];at=0;monta();}
+function monta(){
+  [...$('cats').children].forEach(b=>b.classList.toggle('on',b.textContent===cat));
+  des.innerHTML='';tr.innerHTML='';
+  L.forEach((v,i)=>{const m=document.createElement('div');m.className='modelo';m.innerHTML=`<img src="vestidos/${v.id}.webp" alt="${v.nome}"><span class="sombra"></span>${v.giro?'<span class="selo360">360°</span>':''}`;m.onclick=()=>i===at?abrePerto():vai(i);m.dataset.cursor='';des.append(m);
+    const t=document.createElement('div');t.className='mini';t.innerHTML=`<img src="img/${v.id}.jpg" alt=""><div><b>${v.nome}</b><span>${v.preco||'Novidade'}</span></div>`;t.onclick=()=>vai(i);tr.append(t)});
+  $('cTotal').textContent='/ '+String(L.length).padStart(2,'0'); $('fundoNome').textContent=cat;
+  const h=location.hash.slice(1); const k=L.findIndex(v=>v.id===h); if(k>=0)at=k;
+  pinta(true);
+}
+function pinta(primeira){
+  const mob=innerWidth<900, H=des.clientHeight;
+  [...des.children].forEach((m,i)=>{const o=i-at, a=Math.abs(o);
+    const gap=mob?innerWidth*.36:Math.min(innerWidth*.13,200);
+    const x=o*gap+(o?Math.sign(o)*gap*.35:0), s=a?Math.max(.42,.68-a*.06):1, ry=o?-Math.sign(o)*22:0;
+    m.style.transform=`translateX(calc(-50% + ${x}px)) translateZ(${-a*90}px) rotateY(${ry}deg) scale(${s})`;
+    m.style.opacity=a>(mob?1:3)?0:a?Math.max(.35,.8-a*.15):1; m.style.filter=a?`blur(${Math.min(a,3)*.6}px) saturate(.8)`:'none'; m.style.zIndex=20-a;});
+  [...tr.children].forEach((t,i)=>t.classList.toggle('on',i===at));
+  const tw=(innerWidth<900?212:262), off=Math.max(0,at*tw-innerWidth/2+tw/2); tr.style.transform=`translateX(${-off}px)`;
+  const v=L[at]; $('palco').style.setProperty('--tom',v.tom);
+  const info=[$('iN'),$('iNome'),$('iPreco')]; info.forEach(e=>e.classList.add('troca'));
+  setTimeout(()=>{$('iN').textContent=String(at+1).padStart(2,'0')+' · '+cat; $('iNome').textContent=v.nome; $('iPreco').textContent=v.preco||'Novidade · preço em breve';
+    info.forEach(e=>e.classList.remove('troca'))},primeira?0:300);
+  $('cAtual').textContent=String(at+1).padStart(2,'0'); $('b360').classList.toggle('on',!!v.giro);
+  $('iCores').innerHTML=''; v.cores.forEach((c,k)=>{const b=document.createElement('button');b.style.background=c[1];b.title=c[0];b.dataset.cursor='';if(!k)b.classList.add('on');
+    b.onclick=()=>{[...$('iCores').children].forEach(x=>x.classList.remove('on'));b.classList.add('on');$('iCor').textContent='Cor: '+c[0];
+      const img=des.children[at].querySelector('img'); img.animate([{transform:'rotateY(0)'},{transform:'rotateY(90deg)'},{transform:'rotateY(0)'}],{duration:700,easing:'ease-in-out'})};
+    $('iCores').append(b)});
+  $('iCor').textContent='Cor: '+v.cores[0][0]+(v.cores.length>1?`  ·  ${v.cores.length} cores`:'');
+}
+function vai(i){if(i<0||i>=L.length||i===at)return;at=i;history.replaceState(null,'','#'+L[at].id);pinta()}
+const prox=()=>vai(at+1<L.length?at+1:0), ant=()=>vai(at-1>=0?at-1:L.length-1);
+$('seg').onclick=prox;$('ant').onclick=ant;
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')prox();if(e.key==='ArrowLeft')ant()});
+addEventListener('wheel',e=>{if(bloqueio||$('v360').classList.contains('on'))return;const d=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;if(Math.abs(d)<12)return;bloqueio=true;d>0?prox():ant();setTimeout(()=>bloqueio=false,900)},{passive:true});
+let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(x0===null||$('v360').classList.contains('on'))return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)dx<0?prox():ant();x0=null});
+// rato inclina o vestido ativo (efeito 3D)
+addEventListener('mousemove',e=>{const m=des.children[at];if(!m)return;const dx=e.clientX/innerWidth-.5;m.querySelector('img').style.transform=`rotateY(${dx*16}deg)`;m.querySelector('img').style.transition='transform .6s'});
+$('iTam').onclick=e=>{if(e.target.tagName==='BUTTON'){[...$('iTam').children].forEach(b=>b.classList.remove('on'));e.target.classList.add('on')}};
+$('bSaco').onclick=()=>{addSaco();$('toast').classList.add('on');setTimeout(()=>$('toast').classList.remove('on'),1800)};
+function abrePerto(){$('pertoImg').src='img/'+L[at].id+'.jpg';$('perto').classList.add('on')}
+$('bPerto').onclick=abrePerto;$('perto').onclick=()=>$('perto').classList.remove('on');
+
+// ---- 360° ----
+const N360=74, fr=[]; let f360=0, auto=null, arr=null;
+function pre360(){if(fr.length)return;for(let i=0;i<N360;i++){const im=new Image();im.src=`vestidos/360/${String(i).padStart(2,'0')}.webp`;fr.push(im)}}
+function mostra360(i){f360=((Math.round(i)%N360)+N360)%N360;$('img360').src=fr[f360].src;$('r360').value=f360;$('g360').textContent=Math.round(f360/N360*360)+'°'}
+function abre360(){pre360();$('n360').textContent=L[at].nome;$('v360').classList.add('on');mostra360(0);let k=0;clearInterval(auto);auto=setInterval(()=>{mostra360(++k);if(k>=N360){clearInterval(auto)}},55)}
+$('b360').onclick=abre360;
+$('x360').onclick=e=>{e.stopPropagation();$('v360').classList.remove('on');clearInterval(auto)};
+$('r360').oninput=e=>{clearInterval(auto);mostra360(+e.target.value)};
+const v3=$('v360');
+v3.addEventListener('pointerdown',e=>{if(e.target.closest('input,button'))return;clearInterval(auto);arr={x:e.clientX,f:f360};v3.setPointerCapture(e.pointerId)});
+v3.addEventListener('pointermove',e=>{if(!arr)return;mostra360(arr.f-(e.clientX-arr.x)/6)});
+v3.addEventListener('pointerup',()=>arr=null);
+v3.addEventListener('wheel',e=>{e.stopPropagation();clearInterval(auto);mostra360(f360+(e.deltaY>0?2:-2))},{passive:true});
+addEventListener('resize',()=>pinta(true));
+monta();
+</script>
+</body>
+</html>

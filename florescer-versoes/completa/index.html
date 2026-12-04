@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Florescer · Moda, Identidade e Imagem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ABERTURA: leque 3D como no vídeo */
+.abertura{position:relative;height:100vh;min-height:640px;background:linear-gradient(180deg,#13251cf0 0%,#13251cb3 38%,#13251c99 60%,#13251cee 100%),url(img/fundo-atelier.jpg) center/cover;color:var(--creme);overflow:hidden}
+.abertura .txt{position:absolute;top:120px;left:0;right:0}
+.abertura .txt .wrap{display:flex;justify-content:space-between;align-items:flex-start;gap:30px}
+.abertura .intro{max-width:330px;font-size:14px;opacity:0;transform:translateY(14px);transition:1s var(--ease) 2.6s}
+.abertura h1{text-align:right;font-size:clamp(40px,5.6vw,84px);letter-spacing:.02em;text-transform:uppercase;font-weight:400}
+.abertura h1 .l{display:block;overflow:hidden}.abertura h1 .l span{display:inline-block;transform:translateY(105%);transition:transform 1.2s var(--ease)}
+.abertura h1 em{text-transform:none;color:var(--ouro2)}
+.pronto .abertura h1 .l span{transform:none}.pronto .abertura h1 .l:nth-child(2) span{transition-delay:.15s}
+.pronto .abertura .intro{opacity:.8;transform:none}
+.leque{position:absolute;left:50%;bottom:9vh;width:0;height:0;perspective:1400px}
+.carta{position:absolute;left:0;bottom:0;width:min(23vw,300px,31vh);aspect-ratio:3/4.3;margin-left:calc(min(23vw,300px,31vh)/-2);border-radius:16px;overflow:hidden;box-shadow:0 30px 60px #0007;transform:translate3d(0,110vh,0);transition:transform 1.6s var(--ease),filter .5s;transform-style:preserve-3d;cursor:pointer}
+.carta img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;transition:transform 1s var(--ease)}
+.carta:hover img{transform:scale(1.07)}
+.carta::after{content:attr(data-nome);position:absolute;left:0;right:0;bottom:0;padding:40px 14px 14px;background:linear-gradient(0deg,#000a,transparent);font:400 18px/1.1 var(--d);color:#fff;opacity:0;transition:.4s}
+.carta:hover::after{opacity:1}
+.pronto .carta{transform:var(--t)}
+.desce{position:absolute;right:28px;bottom:26px;font:400 10px/1 var(--s);letter-spacing:.3em;text-transform:uppercase;opacity:.6;display:flex;flex-direction:column;align-items:center;gap:10px;z-index:5}
+.desce i{width:1px;height:38px;background:var(--ouro);animation:pinga 2s infinite}
+@keyframes pinga{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.chamada{margin-top:24px;opacity:0;transform:translateY(14px);transition:1s var(--ease) 2.9s}
+.pronto .chamada{transform:none}
+.pronto .chamada{opacity:1}
+
+/* faixa */
+.faixa{background:var(--ouro);color:var(--verde2);overflow:hidden;white-space:nowrap;padding:18px 0}
+.faixa div{display:inline-block;animation:corre 32s linear infinite;font:italic 400 30px/1 var(--d)}
+.faixa span{margin:0 34px;font-style:normal;font-size:18px;vertical-align:middle}
+@keyframes corre{to{transform:translateX(-50%)}}
+
+/* portais: painéis que se abrem */
+.portais{padding:120px 0 130px}
+.portais .titulo{text-align:center;margin-bottom:56px}
+.portais h2{font-size:clamp(42px,6vw,90px);color:var(--verde);margin-top:14px}.portais h2 em{color:var(--ouro)}
+.paineis{display:flex;gap:14px;height:min(78vh,640px)}
+.painel{position:relative;flex:1;min-width:0;overflow:hidden;border-radius:18px;color:var(--creme);transition:flex 1s var(--ease);isolation:isolate}
+.painel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;transform:scale(1.08);transition:transform 1.4s var(--ease);z-index:-2}
+.painel::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#13251c33 0%,#13251c10 35%,#13251cee 100%);transition:background .8s}
+.painel .n{position:absolute;top:22px;left:24px;font:italic 400 28px/1 var(--d);color:var(--ouro2)}
+.painel .seta{position:absolute;top:20px;right:20px;width:46px;height:46px;border-radius:50%;border:1px solid #f7f2e866;display:grid;place-items:center;transition:.5s var(--ease)}
+.painel .seta svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5}
+.painel .txt{position:absolute;left:24px;right:24px;bottom:26px}
+.painel .eyebrow{color:var(--ouro2);margin-bottom:10px;white-space:nowrap}
+.painel h3{font-size:clamp(30px,2.8vw,46px);white-space:nowrap}
+.painel h3 em{color:var(--ouro2)}
+.painel p{max-width:360px;font-size:14.5px;opacity:0;max-height:0;transform:translateY(12px);transition:opacity .6s,transform .8s var(--ease),max-height .8s var(--ease);margin-top:0}
+.paineis:hover .painel{flex:.8}
+.paineis .painel:hover{flex:2.6}
+.painel h3,.painel .eyebrow{transition:font-size .6s var(--ease),letter-spacing .6s}
+.paineis:hover .painel:not(:hover) h3{font-size:clamp(20px,1.7vw,27px)}.paineis:hover .painel:not(:hover) .eyebrow{letter-spacing:.14em;font-size:9.5px}.painel .txt{overflow:hidden}
+.painel:hover img{transform:scale(1)}
+.painel:hover p{opacity:.88;max-height:120px;transform:none;margin-top:12px}
+.painel:hover .seta{background:var(--ouro);border-color:var(--ouro);color:var(--verde2);transform:rotate(-45deg)}
+/* citação */
+.citacao{background:var(--verde);color:var(--creme);padding:140px 0;text-align:center}
+.citacao p{font:italic 400 clamp(34px,5vw,72px)/1.1 var(--d);max-width:1000px;margin:24px auto 36px}
+.citacao p em{color:var(--ouro2)}
+
+@media (max-width:900px){
+  .abertura .txt{top:92px}.abertura .txt .wrap{flex-direction:column-reverse;gap:14px}.abertura h1{text-align:left;font-size:38px}
+  .abertura .intro{font-size:13px}
+  .carta{width:56vw;margin-left:-28vw;border-radius:12px}.desce{display:none}
+  .paineis{flex-direction:column;height:auto}.painel{height:62vw;min-height:220px;flex:none!important}.painel p{opacity:.88;max-height:none;transform:none;margin-top:10px}.painel h3{white-space:normal}
+  .portais{padding:80px 0}.citacao{padding:90px 0}
+}
+</style>
+</head>
+<body class="escuro" data-pag="inicio">
+
+<section class="abertura">
+  <div class="txt"><div class="wrap">
+    <div><p class="intro">Na Florescer, unimos moda, curadoria especializada e consultoria de imagem para mulheres que desejam expressar a sua essência com elegância, confiança e autenticidade.</p>
+    <a class="btn ouro chamada" href="colecoes.html" data-cursor>Entrar na coleção</a></div>
+    <h1><span class="l"><span>Feita para</span></span><span class="l"><span>marcar <em>presença</em>.</span></span></h1>
+  </div></div>
+  <div class="leque" id="leque"></div>
+  <div class="desce">Descer<i></i></div>
+</section>
+
+<div class="faixa"><div>Vista a sua essência <span>✦</span> Revele a sua identidade <span>✦</span> Elegância não é excesso, é identidade <span>✦</span> Nós vamos ao seu encontro <span>✦</span> Vista a sua essência <span>✦</span> Revele a sua identidade <span>✦</span> Elegância não é excesso, é identidade <span>✦</span> Nós vamos ao seu encontro <span>✦</span></div></div>
+
+<section class="portais" style="background:var(--creme);color:var(--tinta)"><div class="wrap">
+  <div class="titulo rv"><div class="eyebrow">O universo Florescer</div><h2>Três formas de <em>florescer</em></h2></div>
+  <div class="paineis rv">
+    <a class="painel" href="colecoes.html" data-cursor><img src="img/p03.jpg" alt=""><span class="n">01</span><span class="seta"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="txt"><div class="eyebrow">Florescer Moda</div><h3>Coleções</h3><p>Peças selecionadas com critério, num desfile só para si.</p></div></a>
+    <a class="painel" href="consultoria.html" data-cursor><img src="img/consultoria.jpg" alt=""><span class="n">02</span><span class="seta"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="txt"><div class="eyebrow">Florescer Image</div><h3>Consultoria</h3><p>As suas cores, o seu estilo, a sua imagem com intenção.</p></div></a>
+    <a class="painel" href="experiencia.html" data-cursor><img src="img/p04.jpg" alt=""><span class="n">03</span><span class="seta"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="txt"><div class="eyebrow">Premium On Demand</div><h3>Experiência <em>Privada</em></h3><p>A Deisy vai até si com uma seleção pensada para si.</p></div></a>
+    <a class="painel" href="marca.html" data-cursor><img src="img/p00.jpg" alt=""><span class="n">04</span><span class="seta"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="txt"><div class="eyebrow">A essência</div><h3>A Marca</h3><p>Os valores e a mulher por trás da Florescer.</p></div></a>
+  </div>
+</div></section>
+
+<section class="citacao"><div class="wrap rv">
+  <div class="eyebrow">A sua imagem é a sua assinatura</div>
+  <p>"Mais do que moda, uma expressão de <em>identidade</em>. Mais do que peças, uma curadoria pensada para mulheres que valorizam a sua <em>presença</em>."</p>
+  <a class="btn claro" href="marca.html" data-cursor>Conhecer a marca</a>
+</div></section>
+
+<footer data-auto></footer>
+
+<script src="app.js"></script>
+<script>
+const V=[["p13.jpg","Celeste Sage"],["p01.jpg","Cai-cai Plissado"],["p09.jpg","Renda Bordeaux"],["p03.jpg","Chiffon Petróleo"],["p04.jpg","Mangas Capa Oliva"],["p02.jpg","Um Ombro Coral"],["p08.jpg","Camadas Sálvia"]];
+const lq=document.getElementById('leque'), mob=innerWidth<900, w=mob?innerWidth*.56:Math.min(innerWidth*.23,300,innerHeight*.31);
+V.forEach(([f,nome],i)=>{const o=i-3, a=document.createElement('a'); a.href='colecoes.html#'+f.slice(0,3); a.className='carta'; a.dataset.nome=nome; a.dataset.cursor='';
+  const x=o*w*(mob?.55:.78), y=Math.abs(o)*(mob?14:26), r=o*(mob?7:9), s=1-Math.abs(o)*.06;
+  a.style.setProperty('--t',`translate3d(${x}px,${-y}px,${-Math.abs(o)*120}px) rotateY(${-o*14}deg) rotateZ(${r}deg) scale(${s})`);
+  a.style.zIndex=10-Math.abs(o); a.style.transitionDelay=(o===0?.6:1.3+Math.abs(o)*.12)+'s';
+  if(mob&&Math.abs(o)>2)a.style.display='none';
+  a.innerHTML=`<img src="img/${f}" alt="${nome}">`; lq.append(a)});
+setTimeout(()=>document.body.classList.add('pronto'),500);
+// leque segue o rato
+addEventListener('mousemove',e=>{const dx=(e.clientX/innerWidth-.5), dy=(e.clientY/innerHeight-.5); lq.style.transform=`rotateY(${dx*8}deg) rotateX(${-dy*5}deg)`});
+lq.style.transition='transform .8s cubic-bezier(.2,.8,.2,1)'; lq.style.transformStyle='preserve-3d';
+</script>
+</body>
+</html>

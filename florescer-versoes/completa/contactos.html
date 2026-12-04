@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Contactos · Florescer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.contacto{min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
+.contacto .esq{background:var(--verde2);color:var(--creme);padding:160px 70px 80px;display:flex;flex-direction:column;justify-content:center}
+.contacto h1{font-size:clamp(50px,6vw,96px);margin:16px 0 22px}.contacto h1 em{color:var(--ouro2)}
+.contacto .esq p{opacity:.8;max-width:420px;margin-bottom:40px}
+.canais{display:grid;gap:14px}
+.canal{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-top:1px solid #ffffff1f;font:400 28px/1 var(--d);transition:padding .4s var(--ease),color .3s}
+.canal:hover{padding-left:16px;color:var(--ouro2)}.canal small{font:400 11px/1 var(--s);letter-spacing:.2em;text-transform:uppercase;opacity:.6}
+.contacto .dir{padding:160px 70px 80px;display:flex;flex-direction:column;justify-content:center;gap:16px;background:var(--creme)}
+.dir h2{font-size:40px;color:var(--verde)}
+.campo{display:grid;gap:6px}.campo label{font:400 10.5px/1 var(--s);letter-spacing:.2em;text-transform:uppercase;color:var(--suave)}
+.campo input,.campo textarea,.campo select{font:300 15px var(--s);padding:14px;border:1px solid var(--linha);background:#fff;width:100%;border-radius:0}
+.campo textarea{min-height:130px;resize:vertical}
+@media (max-width:900px){.contacto{grid-template-columns:1fr}.contacto .esq{padding:120px 22px 60px}.contacto .dir{padding:60px 22px}}
+</style>
+</head>
+<body data-pag="contactos" data-solido="1">
+<section class="contacto">
+  <div class="esq">
+    <div class="eyebrow rv">Contactos e relacionamento</div>
+    <h1><span class="linha-txt"><span>Vamos <em>conversar</em>?</span></span></h1>
+    <p class="rv">Para dúvidas sobre tamanhos, encomendas, consultoria ou a Experiência Privada, estamos sempre por perto.</p>
+    <div class="canais rv">
+      <a class="canal" href="#" data-cursor>WhatsApp <small>Resposta rápida</small></a>
+      <a class="canal" href="#" data-cursor>Instagram <small>@florescer</small></a>
+      <a class="canal" href="experiencia.html#marcar" data-cursor>Marcações <small>Experiência Privada</small></a>
+    </div>
+  </div>
+  <form class="dir rv" onsubmit="event.preventDefault();this.querySelector('button').textContent='Mensagem enviada ✦'">
+    <h2>Escreva-nos</h2>
+    <div class="campo"><label>Nome</label><input></div>
+    <div class="campo"><label>Email ou telemóvel</label><input></div>
+    <div class="campo"><label>Assunto</label><select><option>Encomendas e tamanhos</option><option>Consultoria de imagem</option><option>Experiência Privada</option><option>Outro</option></select></div>
+    <div class="campo"><label>Mensagem</label><textarea></textarea></div>
+    <button class="btn verde" data-cursor>Enviar mensagem</button>
+  </form>
+</section>
+<footer data-auto></footer>
+<script src="app.js"></script>
+</body>
+</html>
